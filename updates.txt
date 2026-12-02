@@ -4,6 +4,13 @@ Start a post with ## and a title. Use - at the start of a line for a bullet poin
 For Spanish, add " || " then the Spanish text on the same line (English || Español).
 To show a screenshot under a bullet, add a line: img: FILE-en.webp || FILE-es.webp (upload the images next to index.html). Tap a picture in the app to see it full size.
 
+## Dec 2 updates || Novedades del 2 dic
+New features || Funciones nuevas
+- 🏋️ New exercises: Dumbbell Squeeze Press and Dumbbell Pullover, with how-to steps and photos. Text import knows them too ("squeeze press", "pullover") || 🏋️ Ejercicios nuevos: Press de compresión con mancuernas y Pullover con mancuerna, con pasos y fotos. La importación de texto también los reconoce ("press de compresión", "pullover")
+Improvements || Mejoras
+- 📋 Imported and planned workouts now show every set on its own row, just like a live workout, so you can give each set its own weight and reps (like 40, 45, 50). Leave a box blank and Forge fills in its usual suggestion when you start || 📋 Los entrenamientos importados y planeados ahora muestran cada serie en su propia fila, igual que un entrenamiento en curso, para que cada serie tenga su propio peso y reps (como 40, 45, 50). Si dejas un cuadro vacío, Forge pone su sugerencia de siempre al empezar
+img: 2026-12-02-sets-en.webp || 2026-12-02-sets-es.webp
+
 ## Nov 25 updates || Novedades del 25 nov
 New features || Funciones nuevas
 - 🎮 Gaming looks (game mode): the Locker now has Military and Gaming tabs. Gaming has 8 original themes (Pixel Miner, Storm Rush, Boost, Last Squad, Red Alert, Defuse, Apex Drop and Killstreak), each with its own accent color, accent effect, banner, background, card border and full-screen celebration || 🎮 Estilos de videojuegos (modo juego): el Casillero ahora tiene pestañas Militar y Videojuegos. Videojuegos tiene 8 temas originales (Minero pixel, Furia de tormenta, Turbo, Último escuadrón, Alerta roja, Desactivar, Salto ápice y Racha letal), cada uno con su color de acento, efecto de acento, banner, fondo, borde de tarjetas y celebración a pantalla completa
