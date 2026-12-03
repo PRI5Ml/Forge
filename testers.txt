@@ -1,0 +1,2 @@
+# OG Testers list: one name per line, exactly how it should show in the app.
+# Lines starting with # are skipped. Names arrive by email from the app (subject "Forge OG Testers list").

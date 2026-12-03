@@ -6,6 +6,12 @@ To show a screenshot under a bullet, add a line: img: FILE-en.webp || FILE-es.we
 
 ## Dec 3 updates || Novedades del 3 dic
 New features || Funciones nuevas
+- 🏅 OG Tester badge: a thank-you for everyone testing Forge before launch. When the App Store version comes out, save a backup (Settings → Backup) and restore it there to bring your workouts and this badge with you || 🏅 Insignia Probador OG: un agradecimiento para todos los que prueban Forge antes del lanzamiento. Cuando salga la versión de la App Store, guarda un respaldo (Ajustes → Respaldo) y restáuralo allá para llevarte tus entrenamientos y esta insignia
+img: 2026-12-03-og-en.webp || 2026-12-03-og-es.webp
+- 💀 OG looks for OG Testers: an OG banner, border, background and celebration effect in the Locker (Military and Gaming tabs). Only OG Testers can use them, and they come with your backup to the App Store version || 💀 Estilos OG para Probadores OG: banner, borde, fondo y efecto de celebración OG en el Casillero (pestañas Militar y Gaming). Solo los Probadores OG pueden usarlos, y se van con tu respaldo a la versión de la App Store
+img: 2026-12-03-oglook-en.webp || 2026-12-03-oglook-es.webp
+- 👥 OG Testers list: in Settings → OG Testers list, type your name the way you want it shown and send it to be thanked in the app's list of testers. It's up to you, and you can ask to be removed anytime || 👥 Lista de Probadores OG: en Ajustes → Lista de Probadores OG, escribe tu nombre como quieras que aparezca y envíalo para salir en la lista de probadores de la app. Tú decides, y puedes pedir que te quiten cuando quieras
+img: 2026-12-03-oglist-en.webp || 2026-12-03-oglist-es.webp
 - 🏅 Tap any badge (Progress → Records & badges) to see its details. Badges you haven't earned show exactly what's left, like "5 more days of food to log" or "22 more days in a row". Rank badges show your closest muscles and the lift that gets you there || 🏅 Toca cualquier insignia (Progreso → Récords e insignias) para ver sus detalles. Las que aún no tienes muestran exactamente cuánto falta, como "Faltan 5 días de comida por registrar" o "Faltan 22 días seguidos". Las de rango muestran tus músculos más cercanos y el ejercicio que te lleva ahí
 img: 2026-12-03-badge-food30-en.webp || 2026-12-03-badge-food30-es.webp
 - ✓ Earned rank badges show each muscle that made it, with the exercise and the set (weight × reps) that got it that rank || ✓ Las insignias de rango ganadas muestran cada músculo que lo logró, con el ejercicio y la serie (peso × reps) que le dio ese rango
