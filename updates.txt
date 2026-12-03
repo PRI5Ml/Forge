@@ -4,6 +4,13 @@ Start a post with ## and a title. Use - at the start of a line for a bullet poin
 For Spanish, add " || " then the Spanish text on the same line (English || Español).
 To show a screenshot under a bullet, add a line: img: FILE-en.webp || FILE-es.webp (upload the images next to index.html). Tap a picture in the app to see it full size.
 
+## Dec 3 updates || Novedades del 3 dic
+New features || Funciones nuevas
+- 🏅 Tap any badge (Progress → Records & badges) to see its details. Badges you haven't earned show exactly what's left, like "5 more days of food to log" or "22 more days in a row". Rank badges show your closest muscles and the lift that gets you there || 🏅 Toca cualquier insignia (Progreso → Récords e insignias) para ver sus detalles. Las que aún no tienes muestran exactamente cuánto falta, como "Faltan 5 días de comida por registrar" o "Faltan 22 días seguidos". Las de rango muestran tus músculos más cercanos y el ejercicio que te lleva ahí
+img: 2026-12-03-badge-food30-en.webp || 2026-12-03-badge-food30-es.webp
+- ✓ Earned rank badges show each muscle that made it, with the exercise and the set (weight × reps) that got it that rank || ✓ Las insignias de rango ganadas muestran cada músculo que lo logró, con el ejercicio y la serie (peso × reps) que le dio ese rango
+img: 2026-12-03-badge-dia-en.webp || 2026-12-03-badge-dia-es.webp
+
 ## Dec 2 updates || Novedades del 2 dic
 New features || Funciones nuevas
 - 🏋️ New exercises: Dumbbell Squeeze Press and Dumbbell Pullover, with how-to steps and photos. Text import knows them too ("squeeze press", "pullover") || 🏋️ Ejercicios nuevos: Press de compresión con mancuernas y Pullover con mancuerna, con pasos y fotos. La importación de texto también los reconoce ("press de compresión", "pullover")
