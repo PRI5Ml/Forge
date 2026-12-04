@@ -16,6 +16,9 @@ img: 2026-12-03-oglist-en.webp || 2026-12-03-oglist-es.webp
 img: 2026-12-03-badge-food30-en.webp || 2026-12-03-badge-food30-es.webp
 - ✓ Earned rank badges show each muscle that made it, with the exercise and the set (weight × reps) that got it that rank || ✓ Las insignias de rango ganadas muestran cada músculo que lo logró, con el ejercicio y la serie (peso × reps) que le dio ese rango
 img: 2026-12-03-badge-dia-en.webp || 2026-12-03-badge-dia-es.webp
+- 🏋️ New exercise: Cable Pullover, with how-to steps and a photo. Text import knows it too ("cable pullovers", "rope pullover") || 🏋️ Ejercicio nuevo: Pullover en polea, con pasos y foto. La importación de texto también lo reconoce ("pullover en polea")
+Improvements || Mejoras
+- 📋 Text import: a first line like "Back", "Chest & Tris" or "Leg day" is now used as the workout name instead of being read as an exercise || 📋 Importar texto: una primera línea como "Espalda", "Pecho y tríceps" o "Día de pierna" ahora se usa como nombre del entrenamiento en vez de leerse como ejercicio
 
 ## Dec 2 updates || Novedades del 2 dic
 New features || Funciones nuevas
