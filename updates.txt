@@ -4,6 +4,11 @@ Start a post with ## and a title. Use - at the start of a line for a bullet poin
 For Spanish, add " || " then the Spanish text on the same line (English || Español).
 To show a screenshot under a bullet, add a line: img: FILE-en.webp || FILE-es.webp (upload the images next to index.html). Tap a picture in the app to see it full size.
 
+## Dec 9 updates || Novedades del 9 dic
+Improvements || Mejoras
+- 🧭 The app tour (Settings → Show me the tour) now covers the newest features: muscle-group workouts, 🛡️ Reinforce, InBody results, a second goal, setting when a workout finished, and Game mode with the Locker. With Simple mode on, the tour now also shows Injuries and how to import workouts || 🧭 El recorrido de la app (Ajustes → Ver el recorrido) ahora incluye lo más nuevo: entrenamientos por grupo muscular, 🛡️ Reforzar, resultados de InBody, una segunda meta, poner la hora en que terminaste y el Modo juego con el Casillero. Con el Modo simple encendido, el recorrido ahora también muestra Lesiones y cómo importar entrenamientos
+img: 2026-12-09-tour-en.webp || 2026-12-09-tour-es.webp
+
 ## Dec 4 updates || Novedades del 4 dic
 New features || Funciones nuevas
 - 📊 InBody results: add your InBody scans in Progress → Body. Copy the numbers from your InBody result (press and hold on the image in Photos, then Copy), scan a photo, or type them in. See your muscle mass, body fat and InBody score over time. Your calorie targets also use your lean mass from a recent scan || 📊 Resultados InBody: agrega tus escaneos InBody en Progreso → Cuerpo. Copia los números de tu resultado InBody (mantén presionada la imagen en Fotos y toca Copiar), escanea una foto o escríbelos. Ve tu masa muscular, grasa corporal y puntaje InBody con el tiempo. Tus metas de calorías también usan tu masa magra de un escaneo reciente
