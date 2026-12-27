@@ -436,6 +436,11 @@ html.afx-scan .gbadge.ogrk .ogring circle{stroke-dasharray:6 4;stroke-width:2.4;
 .lbrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.lbrow:last-child{border-bottom:0}.lbrow.me{background:color-mix(in srgb,var(--acc) 13%,transparent);border-radius:12px;margin:0 -6px;padding:8px 6px;border-bottom:0}
 .lbpos{width:26px;text-align:center;font-weight:800;color:var(--muted)}.lbpos.g{color:#f5c04a}.lbpos.s{color:#c9ced8}.lbpos.b{color:#d08a55}.lbrow.me .lbpos{color:var(--acc)}
 .lbnm{flex:1;min-width:0}.lbnm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbsc{font-size:16px}.lbsc.acc{color:var(--acc)}.lbhid{display:block;font-size:12px;color:var(--acc);font-weight:600;margin:1px 0}
+#modal button.chip{background:transparent;border:1px solid var(--line);color:var(--text);width:auto;margin:0}#modal button.chip.on{border-color:var(--acc);color:var(--acc)}
+.tmhelp{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.45}.tmhelp li{margin:5px 0}
+.tmcard{border-color:var(--acc)}.tmbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}.tmbar i{display:block;height:100%;background:var(--acc)}.tmrow{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.tmrow.me{color:var(--acc);font-weight:700}.tmdone{background:#2a6b3c;color:#fff;text-align:center;cursor:default}
+.allbars{display:flex;align-items:flex-end;gap:2px;height:70px;margin-top:6px}.allbars i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;opacity:.85}.allax{display:flex;justify-content:space-between;margin-top:4px}.allli{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.allli b{font-weight:700}
+.allgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.allst{background:var(--bg2,rgba(255,255,255,.04));border-radius:12px;padding:10px}.allst b{display:block;font-size:22px}.allst span{font-size:12px;color:var(--muted)}
 .lbhid.warn{color:var(--warn,#f5c04a)}
 .lbsc small{display:block;text-align:right;font-weight:500;color:var(--muted);font-size:11px}
 .lbhidcard{border-color:var(--acc)}
@@ -1278,7 +1283,7 @@ function startTranslator(){
 function setLang(l){S.settings.lang=l;S.settings.langChosen=true;save();document.documentElement.lang=l;
   if(S.settings.onboarded){closeModal();render();}else{onboarding();}}
 
-const APP_VERSION='2026.12.25e';
+const APP_VERSION='2026.12.26f';
 const DEF=()=>({settings:{goal:'hypertrophy',exp:'intermediate',unit:'lb',count:5,rest:90,weekGoal:4,lang:(typeof navigator!=='undefined'&&/^es/i.test(navigator.language||''))?'es':'en',equip:['barbell','rack','bench','dumbbell','cable','machine','pullup','treadmill','bike','rower','elliptical','stairs'],cardioEq:1,onboarded:false,branch:''},workouts:[],custom:[],food:[],weights:[],injuries:[],burn:{},scans:[],waists:[],templates:[],water:{},scores:[],active:null});
 function merge(d){const b=DEF(),st=Object.assign(b.settings,d.settings||{});if(!(d.settings||{}).cardioEq){st.cardioEq=1;if(st.equip&&st.equip.includes('machine'))st.equip=[...new Set([...st.equip,'treadmill','bike','rower','elliptical','stairs'])];}if(!('branch' in (d.settings||{})))st.branch=st.onboarded?'usmc':'';if(st.nut){if(!st.sex&&st.nut.sex)st.sex=st.nut.sex;if(!st.age&&st.nut.age)st.age=st.nut.age;}return Object.assign(b,d,{settings:st,workouts:d.workouts||[],custom:d.custom||[],food:d.food||[],weights:d.weights||[],injuries:d.injuries||[],burn:d.burn||{},scans:d.scans||[],waists:d.waists||[],templates:d.templates||[],water:d.water||{},scores:d.scores||[]});}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.settings)return merge(d);}catch(e){}return DEF();}
@@ -6940,7 +6945,7 @@ function stat(path,ev){if(S.settings.noStats||!navigator.onLine)return;
 // Anonymous feature counts: each feature is counted at most once per phone per day, and only its name is sent, never what you entered.
 // Not counted on purpose: injuries and profile details (age, sex, weight). Field mode only counts that it was used, never its dates.
 function statDay(name){if(S.settings.noStats||!navigator.onLine)return;let m={};try{m=JSON.parse(localStorage.getItem('forge-statday')||'{}')||{};}catch(e){}
-  const d=dk(Date.now());if(m[name]===d)return;for(const k in m)if(m[k]!==d)delete m[k];m[name]=d;try{localStorage.setItem('forge-statday',JSON.stringify(m));}catch(e){}stat('f/'+name,true);}
+  const d=dk(Date.now());if(m[name]===d)return;for(const k in m)if(m[k]!==d)delete m[k];m[name]=d;try{localStorage.setItem('forge-statday',JSON.stringify(m));}catch(e){}stat('f/'+name,true);usageFeat(name);}
 const STAT_ACT={finish:'workout-finished',empty:'empty-workout',addex:'exercise-added',swap:'exercise-swapped',superset:'superset',ss:'superset',rest:'rest-timer',
   savefood:'food-logged',addfood:'food-logged',water:'water-logged',savewatergoal:'water-goal-set',logw:'weight-logged',savew8:'weight-logged',waistsave:'waist-logged',dexaadd:'dexa-opened',
   savenut:'food-goals-set',nutform:'food-goals-opened',saveburn:'calories-burned-logged',
@@ -6952,8 +6957,9 @@ const STAT_ACT={finish:'workout-finished',empty:'empty-workout',addex:'exercise-
 function statStart(){
   // one "install" per phone: the first time Forge is opened from the home screen (kept outside backups so a restored backup on a new phone still counts)
   let done=false;try{done=localStorage.getItem('forge-installed')==='1';}catch(e){}
-  if(standalone()&&!done){stat('install',true);try{localStorage.setItem('forge-installed','1');}catch(e){}}
+  if(standalone()&&!done){stat('install',true);usageFeat('install');try{localStorage.setItem('forge-installed','1');}catch(e){}}
   stat(standalone()?'/app':'/browser');
+  usagePing();
   statDay('lang-'+LANG());statDay('branch-'+(S.settings.branch||'unset'));if(S.settings.gameOn)statDay('game-mode-active');if(S.settings.swipeOff)statDay('swipe-off');
 }
 const BUBBLE='<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>';
@@ -6993,7 +6999,7 @@ function ogCreditCard(){if(!S.og)return'';const c=S.ogCredit||{},sent=!!(c.name&
   return`<div class="card" data-notr="1"><h3>🏅 ${L('OG Testers list','Lista de Probadores OG')}</h3>
   <p class="muted small" style="margin-top:0">${L('Want to be thanked by name? Type it the way you want it shown (first name, nickname, rank and last name, anything) and send it. It is only added to the list in the app if you send it, and you can ask to be removed anytime.','¿Quieres que te agradezcamos por tu nombre? Escríbelo como quieras que aparezca (nombre, apodo, rango y apellido, lo que sea) y envíalo. Solo se agrega a la lista de la app si lo envías, y puedes pedir que te quiten cuando quieras.')}</p>
   ${sent?`<p style="margin:6px 0">✓ ${L('Sent as','Enviado como')} <b>${esc(c.name)}</b>${c.removed?` · <span class="muted">${L('removal requested','pediste que te quiten')}</span>`:''}</p>`:''}
-  <div class="field"><label class="lbl">${L('Name to show','Nombre a mostrar')}</label><input type="text" id="og_name" maxlength="40" value="${esc(c.name||'')}" placeholder="${L('e.g. Sgt. Ramirez','ej. Sgto. Ramírez')}" autocomplete="nickname"></div>
+  <div class="field"><label class="lbl">${L('Name to show','Nombre a mostrar')}</label><input type="text" id="og_name" maxlength="30" value="${esc(c.name||'')}" placeholder="${L('e.g. Sgt. Ramirez','ej. Sgto. Ramírez')}" autocomplete="nickname"></div>
   <button class="btn primary" data-a="ogsend">${sent?L('Update my name','Actualizar mi nombre'):L('Add me to the list','Agrégame a la lista')}</button>
   ${sent&&!c.removed?`<button class="btn ghost" data-a="ogremove">${L('Remove me from the list','Quítame de la lista')}</button>`:''}
   <button class="btn ghost" data-a="oglist">👥 ${L('See the OG Testers','Ver los Probadores OG')}</button></div>`;}
@@ -7001,16 +7007,19 @@ async function ogSend(remove,btn){if(ogSending||!S.og)return;const nm=remove?(S.
   if(!nm||nm.length<2){toast(L('Type the name you want shown first','Primero escribe el nombre que quieres mostrar'));return;}
   if(!navigator.onLine){toast(L("You're offline. Try again when you're back online",'Estás sin conexión. Inténtalo cuando vuelvas a tener internet'));return;}
   ogSending=true;if(btn){btn.disabled=true;btn.textContent=L('Sending…','Enviando…');}
-  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:FEEDBACK_KEY,subject:(remove?'Forge OG Testers list: REMOVE ':'Forge OG Testers list: ADD ')+nm,from_name:'Forge app',name:nm,
-        message:remove?`Please REMOVE this name from testers.txt: ${nm}`:`Please ADD this name to testers.txt: ${nm}`+((S.ogCredit||{}).name&&S.ogCredit.name!==nm?`\n(replaces the old name: ${S.ogCredit.name})`:''),app_version:APP_VERSION,language:LANG(),botcheck:false})});
-    const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
+  try{const r=await sbReq('/rest/v1/rpc/og_request',{p_name:nm,p_kind:remove?'remove':'add',p_old:remove?null:((S.ogCredit||{}).name&&S.ogCredit.name!==nm?S.ogCredit.name:null),p_dev:usageId()},false);
+    if(r==='blocked'){toast(L("That name isn't allowed. Try another.",'Ese nombre no está permitido. Prueba otro.'));throw 1;}
+    if(r==='bad'){toast(L('Use 2–30 letters, numbers or spaces.','Usa de 2 a 30 letras, números o espacios.'));throw 1;}
+    if(r==='limit'){toast(L('Too many requests today. Try again tomorrow.','Demasiadas solicitudes hoy. Inténtalo mañana.'));throw 1;}
+    if(!remove)devNote('og',nm,'og');
     S.ogCredit={name:nm,sent:Date.now(),...(remove?{removed:1}:{})};save();render();
-    toast(remove?L('Sent. You\'ll be taken off the list soon','Enviado. Pronto te quitarán de la lista'):L('Sent! Your name shows up once the list is updated 🏅','¡Enviado! Tu nombre aparece cuando se actualice la lista 🏅'));stat('og-credit',true);
-  }catch(e){toast(L("Couldn't send. Check your internet and try again","No se pudo enviar. Revisa tu internet e inténtalo de nuevo"));if(btn){btn.disabled=false;}}
+    toast(remove?L('Sent. You\'ll be taken off the list soon','Enviado. Pronto te quitarán de la lista'):L('Sent! Your name shows up once it\'s approved 🏅','¡Enviado! Tu nombre aparece cuando se apruebe 🏅'));stat('og-credit',true);
+  }catch(e){if(e!==1)toast(L("Couldn't send. Check your internet and try again","No se pudo enviar. Revisa tu internet e inténtalo de nuevo"));ogSending=false;render();return;}
   ogSending=false;}
 async function ogList(){showModal(`<div data-notr="1"><div class="sheethead"><h3>🏅 ${L('OG Testers','Probadores OG')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div><p class="muted" id="oglistbox">${L('Loading…','Cargando…')}</p></div>`);
   let names=null;try{const r=await fetch('testers.txt?'+Date.now(),{cache:'no-store'});if(r.ok)names=(await r.text()).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));}catch(e){}
+  // names approved in the app (from Forge's server) join the ones in testers.txt
+  try{const sv=await sbReq('/rest/v1/rpc/og_names',{},false);if(Array.isArray(sv)){names=names||[];const seen=new Set(names.map(x=>x.toLowerCase()));for(const n of sv)if(!seen.has(String(n).toLowerCase())){seen.add(String(n).toLowerCase());names.push(String(n));}}}catch(e){}
   const box=$('#oglistbox');if(!box)return;
   box.outerHTML=names&&names.length?`<p class="muted small" style="margin-top:0">${L('Thank you to the people who tested Forge before launch.','Gracias a quienes probaron Forge antes del lanzamiento.')}</p><div class="oglist">${names.map(n=>`<div>💀 ${esc(n)}</div>`).join('')}</div>`
     :`<p class="muted">${names?L('The list is coming soon.','La lista llegará pronto.'):L("Couldn't load the list. Check your internet and try again.",'No se pudo cargar la lista. Revisa tu internet e inténtalo de nuevo.')}</p>`;}
@@ -7486,15 +7495,100 @@ function lbWeek(score){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDat
 
 // ---------- sync ----------
 async function onPush(extra){if(!signedIn())return null;const x=lbScore();
-  const me=await rpc('me_upsert',Object.assign({p_name:null,p_public:null,p_sex:lbSex(),p_wclass:lbClass(),p_score:x.score,p_level:x.level,p_ranks:x.ranks,p_week:lbWeek(x.score),p_lifts:lbLifts()},extra||{}));
+  const me=await rpc('me_upsert',Object.assign({p_name:null,p_public:null,p_sex:lbSex(),p_wclass:lbClass(),p_score:x.score,p_level:x.level,p_ranks:x.ranks,p_week:lbWeek(x.score),p_lifts:lbLifts(),p_wk:lbWk()},extra||{}));
   if(me&&me.just_held)devNote('held',me.name,me.why);
+  pushRun();
   ON.me=me;ON.meT=Date.now();ON.board={};ON.frT=0;return me;}
 // Tells the developer something needs a look (same email service as feedback). Only sent when a player is first held.
 function devNote(kind,name,why){if(typeof FEEDBACK_KEY==='undefined'||!navigator.onLine)return;
-  const W={jump:'score jumped too fast',elite:'elite score (1,000+)',lift:'a lift that looks impossible',liftjump:'a lift jumped too fast',reports:'3 people reported them'};
+  const W={jump:'score jumped too fast',elite:'elite score (1,000+)',lift:'a lift that looks impossible',liftjump:'a lift jumped too fast',reports:'3 people reported them',og:'asked to be on the OG Testers list'};
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-    body:JSON.stringify({access_key:FEEDBACK_KEY,subject:'Forge review: '+(name||'a player')+' is waiting',from_name:'Forge app',
-      message:`${name||'A player'} was taken off the global leaderboard: ${W[why]||why||'review'}.\nOpen Forge → Settings → Account → Review players to approve, hide or reset the name.`,app_version:APP_VERSION,botcheck:false})}).catch(()=>{});}
+    body:JSON.stringify({access_key:FEEDBACK_KEY,subject:kind==='og'?'Forge OG Testers list: '+name+' is waiting':'Forge review: '+(name||'a player')+' is waiting',from_name:'Forge app',
+      message:kind==='og'?`${name} asked to be on the OG Testers list.\nOpen Forge → Settings → Account → Review players to approve or decline.`:`${name||'A player'} was taken off the global leaderboard: ${W[why]||why||'review'}.\nOpen Forge → Settings → Account → Review players to approve, hide or reset the name.`,app_version:APP_VERSION,botcheck:false})}).catch(()=>{});}
+// ---------- anonymous usage counts in Forge's own database (same switch as GoatCounter: Settings → Privacy) ----------
+// A random ID made on this phone, kept outside backups and never linked to an account.
+function usageId(){let id='';try{id=localStorage.getItem('forge-dev')||'';}catch(e){}
+  if(!/^[a-z0-9]{12,40}$/.test(id)){id='';const a=new Uint8Array(16);crypto.getRandomValues(a);for(const x of a)id+='abcdefghijklmnopqrstuvwxyz0123456789'[x%36];try{localStorage.setItem('forge-dev',id);}catch(e){}}
+  return id;}
+function usagePing(){if(S.settings.noStats||!navigator.onLine)return Promise.resolve();
+  const d=dk(Date.now())+'|'+(signedIn()?1:0);let last='';try{last=localStorage.getItem('forge-uday')||'';}catch(e){}
+  if(last===d)return Promise.resolve();   // once a day, and again right after signing in or out
+  return ON.uping=sbReq('/rest/v1/rpc/usage_ping',{p_id:usageId(),p_ver:APP_VERSION,p_lang:LANG(),p_simple:!!simple(),p_signed:signedIn(),
+    p_app:standalone(),p_branch:S.settings.branch||null},false).then(()=>{try{localStorage.setItem('forge-uday',d);}catch(e){}}).catch(()=>{});}
+function usageFeat(name){if(S.settings.noStats||!navigator.onLine)return;const f=String(name).toLowerCase().replace(/[^a-z0-9_/:-]/g,'-').slice(0,48);
+  (ON.uping||Promise.resolve()).then(()=>sbReq('/rest/v1/rpc/usage_feat',{p_id:usageId(),p_feat:f},false)).catch(()=>{});}
+// ---------- notifications (Web Push through the "push" Edge Function) ----------
+const PUSH_FN=SB_URL+'/functions/v1/push';
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const PS=()=>{const p=S.settings.push||(S.settings.push={on:false,k:{},rem:{on:false,days:[1,2,3,4,5],t:'06:00'}});p.k=p.k||{};p.rem=p.rem||{on:false,days:[1,2,3,4,5],t:'06:00'};return p;};
+const PUSH_KINDS=()=>[['friends','👥',L('Friend requests','Solicitudes de amistad'),L('When someone adds you or accepts','Cuando alguien te agrega o acepta'),1],
+  ['team','📋',L('Team workouts','Entrenamientos de equipo'),L('When your team leader posts one','Cuando el líder de tu equipo publica uno'),1],
+  ['challenge','🎯',L('Weekly challenge results','Resultados del reto semanal'),L('Who won your team challenge, every Monday','Quién ganó el reto de tu equipo, cada lunes'),1],
+  ['passed','🏆',L('Passed on the leaderboard','Te rebasan en la clasificación'),L('At most once a day','Como máximo una vez al día'),1]];
+function pushB64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b.charCodeAt(i);return o;}
+async function pushKey(){if(ON.pk)return ON.pk;let k=null;try{k=await sbReq('/rest/v1/rpc/push_key',{},false);}catch(e){}
+  if(!k){const r=await fetch(PUSH_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:'{"action":"key"}'});const j=await r.json().catch(()=>({}));k=j.key;}
+  if(!k)throw new Error('push_setup');ON.pk=k;return k;}
+async function pushSub(make){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+  if(!s&&make)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushB64(await pushKey())});return s;}
+// saves this phone's choices; signed-in phones are linked to the account so friend, team and leaderboard alerts reach them
+async function pushSave(){if(!pushOK()||!PS().on||Notification.permission!=='granted')return;
+  try{const s=await pushSub(true),j=s.toJSON(),p=PS(),tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';
+    await sbReq('/rest/v1/rpc/push_save',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_dev:usageId(),p_lang:LANG(),p_tz:tz,p_prefs:p.k,p_rem:p.rem},signedIn());}catch(e){}}
+let pushT=0;function pushSaveSoon(){clearTimeout(pushT);pushT=setTimeout(pushSave,700);}
+// asks the server to send anything that's waiting right away (it also runs every minute on its own)
+let pushRunT=0;function pushRun(){if(!navigator.onLine||Date.now()-pushRunT<15000)return;pushRunT=Date.now();
+  fetch(PUSH_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:'{"action":"run"}',keepalive:true}).catch(()=>{});}
+// must be called straight from a tap: the phone only asks for permission after the person taps something
+function pushOn(b){if(!pushOK()){toast(L("This phone or browser can't get notifications.",'Este teléfono o navegador no puede recibir notificaciones.'));return;}
+  if(isIOS()&&!standalone()){pushHow();return;}
+  if(b)b.disabled=true;
+  Notification.requestPermission().then(async perm=>{
+    if(perm!=='granted'){if(b)b.disabled=false;S.settings.pushAsked=1;save();render();
+      toast(perm==='denied'?L('Notifications are blocked. You can allow them in your phone settings.','Las notificaciones están bloqueadas. Puedes permitirlas en los ajustes del teléfono.'):L('Not turned on','No se activaron'));return;}
+    try{await pushSub(true);PS().on=true;S.settings.pushAsked=1;save();await pushSave();closeModal();render();statDay('push-on');
+      toast(L('🔔 Notifications are on','🔔 Notificaciones activadas'));}
+    catch(e){if(b)b.disabled=false;toast(/push_setup/.test(e.message||'')?L("Notifications aren't set up on the server yet.",'Las notificaciones aún no están configuradas en el servidor.'):L("Couldn't turn on notifications. Try again.",'No se pudieron activar las notificaciones. Inténtalo de nuevo.'));}});}
+async function pushOff(){PS().on=false;save();render();try{const s=await pushSub(false);if(s){const ep=s.endpoint;await s.unsubscribe().catch(()=>{});await sbReq('/rest/v1/rpc/push_off',{p_endpoint:ep},false);}}catch(e){}
+  toast(L('Notifications are off','Notificaciones desactivadas'));}
+function pushHow(){showModal(`<div data-notr="1"><div class="sheethead"><h3>📲 ${L('Add Forge to your Home Screen','Agrega Forge a tu pantalla de inicio')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  <p class="muted small" style="margin-top:0">${L('On iPhone, notifications only work when Forge is opened from its Home Screen icon, not from a Safari tab.','En iPhone, las notificaciones solo funcionan cuando abres Forge desde su ícono en la pantalla de inicio, no desde una pestaña de Safari.')}</p>
+  <ol class="tmhelp"><li>${L('In Safari, tap the <b>Share</b> button (the square with an arrow).','En Safari, toca el botón <b>Compartir</b> (el cuadro con una flecha).')}</li><li>${L('Tap <b>Add to Home Screen</b>, then <b>Add</b>.','Toca <b>Agregar a inicio</b> y luego <b>Agregar</b>.')}</li><li>${L('Open Forge from the new icon, then turn on notifications in Settings → Notifications.','Abre Forge desde el ícono nuevo y activa las notificaciones en Ajustes → Notificaciones.')}</li></ol>
+  <p class="muted small">${L("Your data stays on this phone's Safari copy, so sign in on the Home Screen app to bring it over, or restore a backup.",'Tus datos se quedan en la copia de Safari, así que entra con tu cuenta en la app de inicio para traerlos, o restaura un respaldo.')}</p>
+  <button class="btn primary" data-a="close">${L('Got it','Entendido')}</button></div>`);}
+// a one-time friendly ask (so "Don't Allow" on iPhone isn't used up by surprise)
+function pushAsk(){if(!pushOK()||PS().on||S.settings.pushAsked||Notification.permission!=='default'||(isIOS()&&!standalone())||S.active)return;
+  let tries=0;const go=()=>{if(!$('#modal').classList.contains('hidden')||S.active||TUTS){if(++tries<90)setTimeout(go,2000);return;}   // wait until the workout summary is closed
+    if(S.settings.pushAsked||PS().on)return;S.settings.pushAsked=1;save();showModal(`<div data-notr="1"><div class="sheethead"><h3>🔔 ${L('Turn on notifications?','¿Activar notificaciones?')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  <p class="muted" style="margin-top:0">${L('Get a heads-up when your team posts a workout, a friend adds you, someone passes you on the leaderboard, and when it\'s time to train. You choose which ones in Settings → Notifications.','Recibe un aviso cuando tu equipo publique un entrenamiento, un amigo te agregue, alguien te rebase en la clasificación y cuando sea hora de entrenar. Tú eliges cuáles en Ajustes → Notificaciones.')}</p>
+  <button class="btn primary" data-a="pushon">🔔 ${L('Turn on','Activar')}</button><button class="btn ghost" data-a="close">${L('Not now','Ahora no')}</button></div>`);};setTimeout(go,1500);}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='pushtime'){const v=e.target.value;if(/^\d{2}:\d{2}$/.test(v)){PS().rem.t=v;save();pushSaveSoon();toast(L(`Reminder set for ${v}`,`Recordatorio a las ${v}`));}}});
+function notifCard(){const p=PS(),ok=pushOK(),perm=ok?Notification.permission:'unsupported',on=p.on&&perm==='granted',adm=!!(ON.me&&ON.me.admin);
+  if(ok&&!ON.pk&&!ON.pkBusy){ON.pkBusy=1;pushKey().catch(()=>{}).finally(()=>{ON.pkBusy=0;});}
+  const tog=(a,k,v,t,s)=>`<label class="ebrow"><span><b>${t}</b>${s?`<span class="muted small">${s}</span>`:''}</span><button class="tog ${v?'on':''}" data-a="${a}" data-k="${k}" aria-label="${esc(t)}"><i></i></button></label>`;
+  const D=[[1,L('Mo','Lu')],[2,L('Tu','Ma')],[3,L('We','Mi')],[4,L('Th','Ju')],[5,L('Fr','Vi')],[6,L('Sa','Sá')],[0,L('Su','Do')]];
+  let h=`<div class="card" data-notr="1"><h3>🔔 ${L('Notifications','Notificaciones')}</h3>`;
+  if(!ok)h+=`<p class="muted small" style="margin-top:0">${L("This phone or browser can't get notifications. On iPhone you need iOS 16.4 or newer.",'Este teléfono o navegador no puede recibir notificaciones. En iPhone necesitas iOS 16.4 o más nuevo.')}</p></div>`;
+  else if(isIOS()&&!standalone())h+=`<p class="muted small" style="margin-top:0">${L('On iPhone, open Forge from its Home Screen icon to get notifications.','En iPhone, abre Forge desde su ícono en la pantalla de inicio para recibir notificaciones.')}</p><button class="btn ghost" data-a="pushhow">📲 ${L('How to add it','Cómo agregarla')}</button></div>`;
+  else if(perm==='denied')h+=`<p class="muted small" style="margin-top:0">${L("Notifications are blocked for Forge. Turn them on in your phone's Settings → Notifications → Forge (on Android: Chrome's site settings), then come back.",'Las notificaciones de Forge están bloqueadas. Actívalas en Ajustes del teléfono → Notificaciones → Forge (en Android: ajustes del sitio en Chrome) y vuelve.')}</p></div>`;
+  else if(!on)h+=`<p class="muted small" style="margin-top:0">${L('Get alerts for team workouts, friend requests, the leaderboard and workout reminders. You pick which ones.','Recibe avisos de entrenamientos de equipo, solicitudes de amistad, la clasificación y recordatorios de entrenamiento. Tú eliges cuáles.')}</p><button class="btn primary" data-a="pushon">🔔 ${L('Turn on notifications','Activar notificaciones')}</button></div>`;
+  else{h+=`<label class="ebrow" style="border:0;margin-top:0;padding-top:0"><span><b>${L('Notifications are on','Notificaciones activadas')}</b><span class="muted small">${L('On this phone','En este teléfono')}</span></span><button class="tog on" data-a="pushoff" aria-label="${L('Turn off notifications','Desactivar notificaciones')}"><i></i></button></label>`;
+    if(!signedIn())h+=`<p class="muted small">${L('Sign in (Settings → Account) to also get friend, team and leaderboard alerts.','Entra con tu cuenta (Ajustes → Cuenta) para recibir también avisos de amigos, equipos y la clasificación.')}</p>`;
+    else{h+=PUSH_KINDS().map(([k,i,t,s])=>tog('pushk',k,p.k[k]!==false,i+' '+t,s)).join('');if(adm)h+=tog('pushk','admin',p.k.admin!==false,'🛡️ '+L('Review alerts','Avisos de revisión'),L('Only you see this: held players, reports and OG Testers requests','Solo tú ves esto: jugadores retenidos, reportes y solicitudes de Probadores OG'));}
+    h+=tog('pushrem','on',!!p.rem.on,'⏰ '+L('Workout reminder','Recordatorio de entrenamiento'),L('On the days and time you pick','En los días y la hora que elijas'));
+    if(p.rem.on)h+=`<div class="chips lbchips" style="margin:6px 0">${D.map(([d,l])=>`<button class="chip ${(p.rem.days||[]).includes(d)?'on':''}" data-a="pushday" data-k="${d}">${l}</button>`).join('')}</div>
+      <div class="field" style="margin-top:4px"><label class="lbl">${L('Time','Hora')}</label><input type="time" id="pushtime" value="${esc(p.rem.t||'06:00')}" data-a="pushtime"></div>`;
+    h+=`<button class="btn ghost" data-a="pushtest">📨 ${L('Send me a test','Enviarme una prueba')}</button></div>`;}
+  return h;}
+async function pushTest(b){b.disabled=true;try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(L('🔔 Forge notifications work','🔔 Las notificaciones de Forge funcionan'),{body:L("You'll see alerts like this one.",'Verás avisos como este.'),icon:'icon-skull-192.png',badge:'icon-skull-192.png',tag:'forge-test'});}catch(e){toast(L("Couldn't show a test notification",'No se pudo mostrar una notificación de prueba'));}b.disabled=false;}
+// a notification was tapped: open the right screen
+function pushGo(g){if(!g)return;const B={teams:'teams',friends:'friends',board:'global'};
+  if(B[g]){tab='board';SUB.lbv=B[g];if(ON.tv)ON.tv={};ON.tl=null;ON.friends=null;ON.board={};render();}
+  else if(g==='workout'){tab='workout';render();}
+  else if(g==='review'){tab='settings';SUB.set='acct';render();setTimeout(()=>{if(ON.me&&ON.me.admin)admQueue();},600);}}
+try{const m=/#go=(\w+)/.exec(location.hash||'');if(m){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>pushGo(m[1]),900);}}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go)pushGo(e.data.go);});
 async function onMe(force){if(!signedIn())return null;if(!force&&ON.me&&Date.now()-ON.meT<120000)return ON.me;
   ON.me=await rpc('me_get');ON.meT=Date.now();return ON.me;}
 function onRerender(...tabs){if(tabs.includes(tab)&&!document.querySelector('#modal:not(.hidden)'))render();}
@@ -7532,7 +7626,7 @@ async function acOtp(){const em=($('#acemail').value||'').trim().toLowerCase();
 async function acVerify(){const code=($('#accode').value||'').replace(/\D/g,'');
   if(code.length<6){acctForm(L('Enter the code from the email.','Escribe el código del correo.'));return;}
   if(ON.busy.ver)return;ON.busy.ver=1;
-  try{const j=await sbReq('/auth/v1/verify',{type:'email',email:ON.email,token:code});sbKeep(j,ON.email);ON.step='email';statDay&&statDay('signed-in');
+  try{const j=await sbReq('/auth/v1/verify',{type:'email',email:ON.email,token:code});sbKeep(j,ON.email);ON.step='email';statDay&&statDay('signed-in');usagePing();pushSaveSoon();pushAsk();
     const me=await onMe(true);
     if(!me||!me.name)nameForm(true);
     else{closeModal();toast(L('Signed in as ','Sesión iniciada: ')+me.name);onPush().then(()=>onRerender('settings','board')).catch(()=>{});
@@ -7580,7 +7674,7 @@ async function acDelete(){
   catch(e){toast(onErr(e));}}
 async function acSignOut(){const s=sbSess();
   try{if(s)await fetch(SB_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+s.at}});}catch(e){}
-  sbSave(null);ON.me=null;ON.board={};ON.friends=null;render();toast(L('Signed out. Your data stays on this phone.','Sesión cerrada. Tus datos se quedan en este teléfono.'));}
+  sbSave(null);ON.me=null;ON.board={};ON.friends=null;usagePing();pushSaveSoon();render();toast(L('Signed out. Your data stays on this phone.','Sesión cerrada. Tus datos se quedan en este teléfono.'));}
 
 // ---------- Leaderboard view (Progress in Simple mode, Ranks with Simple mode off) ----------
 const LB_KINDS=()=>[['overall','🏆 '+L('Overall','General')],['bench','🏋️ '+L('Bench','Banca')],['squat','🦵 '+L('Squat','Sentadilla')],
@@ -7594,15 +7688,215 @@ function lbRow(r,i,o){o=o||{};const me=r.me,k=o.kind||'overall',v=+r.val||0;
   return`<div class="lbrow${me?' me':''}"${tap}><span class="lbpos ${r.pos===1?'g':r.pos===2?'s':r.pos===3?'b':''}">${r.pos||i+1}</span>${badge(r.level==null?-1:r.level,34)}
   <span class="lbnm"><b>${esc(r.name)}${me?' <span class="muted small">('+L('you','tú')+')</span>':''}</b>${me&&o.held?`<span class="lbhid warn">⏳ ${L('Under review: only you and your friends see this','En revisión: solo tú y tus amigos ven esto')}</span>`:''}${me&&o.hid?`<span class="lbhid">🔒 ${L('Only you can see this','Solo tú puedes ver esto')}</span>`:''}<span class="muted small">${tr(rankName(r.level==null?-1:r.level))}${r.wclass!=null?' · '+lbClassName(r.sex||'m',r.wclass):''}${r.week?` · <span style="color:${r.week>0?'var(--good)':'var(--muted)'}">${r.week>0?'+':''}${r.week} ${L('this week','esta semana')}</span>`:''}</span></span>
   <b class="lbsc${me?' acc':''}">${big}${small?`<small>${small}</small>`:''}</b></div>`;}
+// Admin only: every account, including people hidden from Global. The server refuses anyone else.
+function agoTxt(t){const m=Math.max(0,(Date.now()-new Date(t))/60000);
+  return m<1?L('just now','justo ahora'):m<60?L(`${Math.round(m)}m ago`,`hace ${Math.round(m)} min`):m<1440?L(`${Math.round(m/60)}h ago`,`hace ${Math.round(m/60)} h`):L(`${Math.round(m/1440)}d ago`,`hace ${Math.round(m/1440)} d`);}
+function vAllUsers(){const c=ON.allU;
+  if(!c||Date.now()-c.t>60000){if(!ON.allBusy){ON.allBusy=1;Promise.all([rpc('admin_users'),rpc('admin_usage').catch(()=>null)]).then(([d,u])=>{ON.allU={t:Date.now(),d,u};}).catch(e=>{ON.allU={t:Date.now(),err:onErr(e)};}).finally(()=>{ON.allBusy=0;onRerender('board','ranks','progress');});}
+    if(!c)return`<div class="card muted" style="text-align:center">${L('Loading…','Cargando…')}</div>`;}
+  if(c.err)return`<div class="card muted small" style="text-align:center">${c.err}</div>`;
+  const d=c.d,n=x=>(+x||0).toLocaleString(),st=(e,l,x)=>`<div class="allst"><b>${typeof x==='string'?x:n(x)}</b><span>${e} ${l}</span></div>`;
+  let h='';const u=c.u;
+  if(u){const m=+u.month||0,pc=x=>m?Math.round((+x||0)/m*100)+'%':'–',mx=Math.max(1,...(u.days||[]).map(x=>+x.a||0));
+    const lst=(a,k)=>(a||[]).map(x=>`<div class="allli"><span>${esc(String(x[k]||'–'))}</span><b>${n(x.n)}</b></div>`).join('')||`<p class="muted small">–</p>`;
+    h+=`<div class="card" data-notr="1"><h3 style="margin-top:0">📱 ${L('Everyone using Forge','Todos los que usan Forge')}</h3>
+    <div class="allgrid">${st('📱',L('Phones ever','Teléfonos en total'),u.total)}${st('☀️',L('Active today','Activos hoy'),u.today)}${st('📅',L('Active in 7 days','Activos en 7 días'),u.week)}${st('🗓️',L('Active in 30 days','Activos en 30 días'),u.month)}${st('🆕',L('New in 7 days','Nuevos en 7 días'),u.new7)}${st('☁️',L('Signed in (30 days)','Con cuenta (30 días)'),pc(u.signed))}${st('📲',L('Home screen app (30 days)','App en pantalla de inicio (30 días)'),pc(u.app))}${st('🧩',L('Simple mode (30 days)','Modo simple (30 días)'),pc(u.simple))}${st('🇪🇸',L('Spanish (30 days)','Español (30 días)'),pc(u.es))}</div>
+    <div class="lsub" style="margin-top:12px">${L('Active phones, last 30 days','Teléfonos activos, últimos 30 días')}</div>
+    <div class="allbars">${(u.days||[]).map(x=>`<i style="height:${Math.max(2,Math.round((+x.a||0)/mx*100))}%" title="${x.d}: ${x.a}"></i>`).join('')}</div>
+    <div class="allax muted small"><span>${L('30 days ago','Hace 30 días')}</span><span>${L('Today','Hoy')}</span></div>
+    <div class="lsub" style="margin-top:12px">${L('App versions (7 days)','Versiones de la app (7 días)')}</div>${lst(u.vers,'v')}
+    <div class="lsub" style="margin-top:12px">${L('Branches (30 days)','Ramas (30 días)')}</div>${lst(u.branches,'b')}
+    <div class="lsub" style="margin-top:12px">${L('Most used features (7 days, phones per day)','Funciones más usadas (7 días, teléfonos por día)')}</div>${lst((u.feats||[]).map(x=>({...x,f:String(x.f).replace(/^f\//,'').replace(/-/g,' ')})),'f')}
+    <p class="muted small" style="margin:10px 0 0">${L("Counts phones that have anonymous usage counts on. A phone isn't linked to an account, and days are in UTC.",'Cuenta los teléfonos con los conteos de uso anónimos encendidos. Un teléfono no se vincula a una cuenta, y los días van en UTC.')}</p></div>`;}
+  h+=`<div class="card" data-notr="1"><h3 style="margin-top:0">☁️ ${L('Accounts','Cuentas')}</h3><div class="allgrid">${st('👤',L('Accounts','Cuentas'),d.accounts)}${st('🏷️',L('With a name','Con nombre'),d.named)}${st('🌎',L('On Global','En Global'),d.public)}${st('🔒',L('Hidden by choice','Ocultos por elección'),d.private)}${st('⏳',L('Held or hidden by review','Retenidos u ocultos por revisión'),d.held)}${st('💾',L('Online backups','Respaldos en línea'),d.backups)}${st('🔥',L('Active in 7 days','Activos en 7 días'),d.active7)}${st('🆕',L('New in 7 days','Nuevos en 7 días'),d.new7)}</div>
+  <p class="muted small" style="margin:10px 0 0">🛡️ ${L("Only you can see this tab. Accounts counts everyone who signed in, even if they haven't picked a name yet. Emails are never shown.",'Solo tú puedes ver esta pestaña. Cuentas incluye a todos los que entraron, aunque todavía no hayan elegido nombre. Nunca se muestran correos.')}</p></div>`;
+  const l=d.list||[];
+  if(l.length)h+=`<div class="card lbcard" data-notr="1">${l.map((r,i)=>`<div class="lbrow"><span class="lbpos">${i+1}</span>${badge(r.level==null?-1:r.level,34)}
+    <span class="lbnm"><b>${esc(r.name)}</b><span class="muted small" style="display:block">${r.public?'🌎 Global':'🔒 '+L('Hidden','Oculto')}${r.held?' · ⏳ '+L('Review','Revisión'):''}${r.backup?' · 💾':''} · ${lbClassName(r.sex||'m',r.wclass||0)}</span>
+    <span class="muted small" style="display:block">${L('Joined','Entró')} ${new Date(r.joined).toLocaleDateString(L('en-US','es-MX'),{month:'short',day:'numeric'})} · ${L('active','activo')} ${agoTxt(r.seen)}</span></span>
+    <b class="lbsc">${n(r.score)}</b></div>`).join('')}</div>`;
+  return h;}
+// ---------- Teams: a board, a weekly challenge and a daily team workout per team ----------
+const tmMon=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return dk(d);};
+// this week's workouts and volume (lb), sent with the score so team challenges can count them
+function lbWk(){const mon=tmMon(),t0=new Date(mon+'T00:00:00').getTime();let w=0,v=0;
+  for(const x of S.workouts||[]){if((x.end||x.start)<t0)continue;w++;const k=x.unit==='kg'?2.20462:1;
+    for(const e of x.exercises||[])for(const s of e.sets||[]){const a=parseFloat(s.w),r=parseFloat(s.r);if(a>0&&r>0&&r<200)v+=a*r*k;}}
+  return{w,v:Math.round(v),mon};}
+const TM_CH=()=>({workouts:['💪',L('Most workouts','Más entrenamientos')],volume:['🏋️',L('Most volume','Más volumen')],gain:['📈',L('Biggest strength gain','Mayor aumento de fuerza')]});
+function tmVol(lb){return U()==='kg'?Math.round(lb/2.20462).toLocaleString()+' kg':Math.round(lb).toLocaleString()+' lb';}
+function tmList(force){const c=ON.tl;if(c&&!force&&Date.now()-c.t<60000)return c.d;
+  if(!ON.tlBusy){ON.tlBusy=1;rpc('team_list').then(d=>{ON.tl={t:Date.now(),d:d||[]};}).catch(e=>{ON.tl={t:Date.now(),d:(c&&c.d)||[],err:onErr(e)};}).finally(()=>{ON.tlBusy=0;onRerender('board','ranks','progress');});}
+  return c?c.d:null;}
+function tmView(id,force){ON.tv=ON.tv||{};const c=ON.tv[id];if(c&&!force&&Date.now()-c.t<30000)return c.d;
+  if(!ON.tvBusy){ON.tvBusy=1;rpc('team_view',{p_team:id,p_day:dk(Date.now()),p_mon:tmMon()}).then(d=>{ON.tv[id]={t:Date.now(),d};})
+    .catch(e=>{if(/not in team/.test(e.message||'')){ON.tl=null;SUB.team=null;}ON.tv[id]={t:Date.now(),d:c&&c.d,err:onErr(e)};}).finally(()=>{ON.tvBusy=0;onRerender('board','ranks','progress');});}
+  return c?c.d:null;}
+function tmItems(code){const d=code?tplDecode(code):null;return d&&d.items?d:null;}
+function vTeams(){tmRetry();const l=tmList();
+  if(!l)return`<div class="card muted tmload" style="text-align:center">${L('Loading…','Cargando…')}</div>`;
+  if(!l.length)return`<div class="card" data-notr="1"><h3 style="margin-top:0">🪖 ${L('Teams','Equipos')}</h3><p class="muted small">${L("Make a team for your platoon, unit or gym crew. Everyone joins with a code, and you get your own board, a weekly challenge and a daily team workout.",'Crea un equipo para tu pelotón, unidad o grupo del gimnasio. Todos entran con un código y tienen su propia clasificación, un reto semanal y un entrenamiento de equipo diario.')}</p>
+    <button class="btn primary" data-a="tmnew">＋ ${L('Create a team','Crear un equipo')}</button><button class="btn ghost" data-a="tmjoin">🔑 ${L('Join with a code','Unirme con un código')}</button></div>
+    <p class="muted small" data-notr="1" style="margin:2px 4px">${L("You can be on up to 3 teams. Your friends list and the global board don't change.",'Puedes estar en hasta 3 equipos. Tu lista de amigos y la clasificación global no cambian.')}</p>
+    <button class="btn ghost" data-notr="1" data-a="tmhelp">ⓘ ${L('How Teams work','Cómo funcionan los Equipos')}</button>`;
+  const id=l.some(t=>t.id===SUB.team)?SUB.team:l[0].id;SUB.team=id;
+  let h=`<div class="chips lbchips" data-notr="1">${l.map(t=>`<button class="chip ${t.id===id?'on':''}" data-a="tmsel" data-k="${esc(t.id)}">${esc(t.name)}</button>`).join('')}${l.length<3?`<button class="chip" data-a="tmplus" aria-label="${L('Add a team','Agregar equipo')}">＋</button>`:''}<button class="chip" data-a="tmhelp" aria-label="${L('How Teams work','Cómo funcionan los Equipos')}">ⓘ ${L('How it works','Cómo funciona')}</button></div>`;
+  const d=tmView(id);const err=ON.tv&&ON.tv[id]&&ON.tv[id].err;
+  if(!d)return h+`<div class="card muted" style="text-align:center">${err||L('Loading…','Cargando…')}</div>`;
+  const ms=d.members||[],me=ms.find(m=>m.me)||{},done=d.done||[],tw=d.tw,mine=done.find(x=>x.me),tm=x=>new Date(x).toLocaleTimeString(L('en-US','es-MX'),{hour:'numeric',minute:'2-digit'});
+  // team workout
+  if(tw){const it=tmItems(tw.data),list=it?it.items.map(x=>{const e=EX(x.id)||(it.cust||[]).find(c=>c.id===x.id);return e?`${esc(tr(e.name))} ${x.n}×`:'';}).filter(Boolean).join(' · '):'';
+    const pc=ms.length?Math.round(done.length/ms.length*100):0;
+    h+=`<div class="card tmcard" data-notr="1"><div class="muted small">📋 ${L("TODAY'S TEAM WORKOUT",'ENTRENAMIENTO DE EQUIPO DE HOY')}${tw.by?' · '+L('posted by','publicado por')+' '+esc(tw.by):''}</div>
+    <h3 style="margin:4px 0">${esc(tw.title)}</h3>${list?`<p class="muted small" style="margin:0 0 8px">${list}</p>`:''}
+    ${mine?`<div class="btn tmdone">✅ ${L('You finished it','Lo terminaste')} · ${tm(mine.at)}</div>`:`<button class="btn primary" data-a="tmstart">▶ ${L('Start team workout','Empezar entrenamiento de equipo')}</button>`}
+    <div class="tmbar"><i style="width:${pc}%"></i></div><p class="small" style="margin:6px 0 4px"><b>${done.length} ${L('of','de')} ${ms.length}</b> <span class="muted">${L('finished today','terminaron hoy')}</span></p>
+    ${done.slice(0,8).map(x=>`<div class="tmrow${x.me?' me':''}"><span>✅ ${esc(x.name)}${x.me?' ('+L('you','tú')+')':''}</span><span class="muted">${tm(x.at)}</span></div>`).join('')}
+    <div class="muted small" style="margin-top:4px">${done.length>8?`+ ${done.length-8} ${L('more','más')} · `:''}${ms.length-done.length>0?`⏳ ${ms.length-done.length} ${L("haven't yet",'todavía no')}`:'🔥 '+L('Everyone finished!','¡Todos terminaron!')}</div>
+    ${d.owner?`<div style="display:flex;gap:6px;margin-top:8px"><button class="btn ghost" style="margin:0;flex:1" data-a="tmpost">✏️ ${L('Change','Cambiar')}</button><button class="btn ghost" style="margin:0;flex:1" data-a="tmunpost">🗑️ ${L('Remove','Quitar')}</button></div>`:''}
+    <p class="muted small" style="margin:8px 0 0">${L('Do it on your own any time today, with your own weights. Swapping an exercise for your equipment still counts.','Hazlo por tu cuenta cuando quieras hoy, con tus propios pesos. Cambiar un ejercicio por tu equipo también cuenta.')}</p></div>`;}
+  else h+=`<div class="card" data-notr="1"><div class="muted small">📋 ${L("TODAY'S TEAM WORKOUT",'ENTRENAMIENTO DE EQUIPO DE HOY')}</div><p class="muted" style="margin:8px 0">${L('No team workout posted for today.','No hay entrenamiento de equipo para hoy.')}</p>${d.owner?`<button class="btn primary" data-a="tmpost">＋ ${L('Post a team workout','Publicar un entrenamiento de equipo')}</button>`:''}</div>`;
+  // boards
+  const bk=SUB.tmb||'chal',CH=TM_CH(),ch=d.chal||'workouts',val=m=>ch==='volume'?+m.vol||0:ch==='gain'?+m.gain||0:+m.wk||0;
+  h+=`<div class="chips lbchips" data-notr="1">${[['chal','🎯 '+L('Challenge','Reto')],['str','🏆 '+L('Strength','Fuerza')],['week','📈 '+L('This week','Esta semana')]].map(([k,l])=>`<button class="chip ${bk===k?'on':''}" data-a="tmb" data-k="${k}">${l}</button>`).join('')}</div>`;
+  const rows=(arr,big,small)=>arr.map((m,i)=>`<div class="lbrow${m.me?' me':''}"><span class="lbpos ${i===0?'g':i===1?'s':i===2?'b':''}">${i+1}</span>${badge(m.level==null?-1:m.level,34)}<span class="lbnm"><b>${esc(m.name)}${m.me?' <span class="muted small">('+L('you','tú')+')</span>':''}${m.lead?' <span class="muted small">⭐</span>':''}</b><span class="muted small">${tr(rankName(m.level==null?-1:m.level))}</span></span><b class="lbsc${m.me?' acc':''}">${big(m)}${small?`<small>${small(m)}</small>`:''}</b></div>`).join('');
+  if(bk==='chal'){const arr=ms.slice().sort((a,b)=>val(b)-val(a)||(b.score||0)-(a.score||0)),tot=arr.reduce((s,m)=>s+Math.max(0,val(m)),0),act=arr.filter(m=>val(m)>0).length;
+    const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    h+=`<div class="card tmcard" data-notr="1"><div class="muted small">🎯 ${L("THIS WEEK'S CHALLENGE · ends Sunday",'RETO DE ESTA SEMANA · termina el domingo')}${d.chal_set==='rotate'?' · 🔄':''}</div><h3 style="margin:4px 0">${CH[ch][0]} ${CH[ch][1]}</h3>
+      <p class="muted small" style="margin:0">${L('Team total','Total del equipo')}: <b style="color:var(--text)">${ch==='volume'?tmVol(tot):ch==='gain'?'+'+tot.toLocaleString():tot+' '+L(tot===1?'workout':'workouts',tot===1?'entrenamiento':'entrenamientos')}</b> · ${act} ${L('of','de')} ${ms.length} ${ch==='gain'?L('got stronger','subieron'):L('trained','entrenaron')}</p></div>
+      <div class="card lbcard" data-notr="1">${rows(arr,m=>ch==='volume'?tmVol(val(m)):ch==='gain'?(val(m)>0?'+':'')+val(m):String(val(m)),m=>ch==='workouts'?L('workouts','entrenos'):'')}</div>`;}
+  else if(bk==='str')h+=`<div class="card lbcard" data-notr="1">${rows(ms.slice().sort((a,b)=>(b.score||0)-(a.score||0)),m=>(m.score||0).toLocaleString())}</div>`;
+  else h+=`<div class="card lbcard" data-notr="1">${rows(ms.slice().sort((a,b)=>(b.gain||0)-(a.gain||0)),m=>((m.gain||0)>0?'+':'')+(m.gain||0),m=>`${m.wk||0} ${L('workouts','entrenos')}`)}</div>`;
+  h+=`<div class="card" data-notr="1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="muted small">${L('Join code','Código para unirse')}</div><b style="font-size:20px;letter-spacing:1px">${esc(d.code)}</b></div><button class="btn ghost" style="width:auto;margin:0" data-a="tmshare">📤 ${L('Share','Compartir')}</button></div></div>
+  <div class="row" data-notr="1">${d.owner?`<button class="btn ghost" data-a="tmset">⚙️ ${L('Team settings','Ajustes del equipo')}</button>`:''}<button class="btn ghost" data-a="tmleave">🚪 ${L('Leave team','Salir del equipo')}</button></div>
+  <p class="muted small" data-notr="1" style="margin:2px 4px 10px">${L("Team members see each other's name, rank, score, this week's workouts and volume, and who finished the team workout, even if they're hidden from Global.",'Los miembros del equipo ven el nombre, rango, puntuación, entrenamientos y volumen de la semana de los demás, y quién terminó el entrenamiento de equipo, aunque estén ocultos de Global.')}</p>`;
+  return h;}
+function tmHelp(){const sec=(t,items)=>`<div class="lsub" style="margin-top:14px">${t}</div><ul class="tmhelp">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  showModal(`<div data-notr="1"><div class="sheethead"><h3>ⓘ ${L('How Teams work','Cómo funcionan los Equipos')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  <p class="muted small" style="margin-top:0">${L('A team is a private group (a platoon, unit or gym crew) with its own board, a weekly challenge and a daily team workout. You need an account, and you can be on up to 3 teams.','Un equipo es un grupo privado (un pelotón, una unidad o un grupo del gimnasio) con su propia clasificación, un reto semanal y un entrenamiento de equipo diario. Necesitas una cuenta y puedes estar en hasta 3 equipos.')}</p>
+  ${sec('🪖 '+L('Start or join a team','Crear o unirse a un equipo'),[
+    L('<b>Create a team</b>: tap ＋ Create a team and give it a name. You become the leader (⭐).','<b>Crear un equipo</b>: toca ＋ Crear un equipo y ponle nombre. Te vuelves el líder (⭐).'),
+    L('<b>Invite people</b>: tap 📤 Share next to the join code (like TEAM-7KQ2) and send it in a text or group chat.','<b>Invitar</b>: toca 📤 Compartir junto al código (como TEAM-7KQ2) y mándalo por mensaje o chat de grupo.'),
+    L('<b>Join a team</b>: tap 🔑 Join with a code (or ＋ next to your teams) and type the code. Just the last 4 characters work too.','<b>Unirse</b>: toca 🔑 Unirme con un código (o ＋ junto a tus equipos) y escribe el código. Solo los últimos 4 caracteres también sirven.'),
+    L('On more than one team? Tap a team name at the top to switch.','¿Estás en más de un equipo? Toca el nombre de un equipo arriba para cambiar.')])}
+  ${sec('📋 '+L('Post a team workout (leader)','Publicar un entrenamiento de equipo (líder)'),[
+    L('Tap <b>＋ Post a team workout</b> on the team page.','Toca <b>＋ Publicar un entrenamiento de equipo</b> en la página del equipo.'),
+    L('Pick <b>Today</b> or <b>Tomorrow</b>.','Elige <b>Hoy</b> o <b>Mañana</b>.'),
+    L('Choose where it comes from: <b>⚡ Generate one for me</b> (Forge builds it from your equipment), <b>📁 Pick from my saved workouts</b>, <b>🕘 Use my last workout</b>, or <b>🛠️ Build one</b> (build and save it in My workouts, then come back and pick it).','Elige de dónde sale: <b>⚡ Generar uno por mí</b> (Forge lo arma con tu equipo), <b>📁 Elegir de mis entrenamientos guardados</b>, <b>🕘 Usar mi último entrenamiento</b> o <b>🛠️ Crear uno</b> (créalo y guárdalo en Mis entrenamientos, y luego vuelve a elegirlo).'),
+    L('Give it a title, check the exercises, and tap <b>📋 Post to the team</b>.','Ponle un título, revisa los ejercicios y toca <b>📋 Publicar al equipo</b>.'),
+    L('There is one team workout per day. Use ✏️ Change to replace it or 🗑️ Remove to take it down.','Hay un entrenamiento de equipo por día. Usa ✏️ Cambiar para reemplazarlo o 🗑️ Quitar para borrarlo.')])}
+  ${sec('▶ '+L('Do the team workout (everyone)','Hacer el entrenamiento de equipo (todos)'),[
+    L('Tap <b>▶ Start team workout</b>. It opens in the Workout tab like any workout.','Toca <b>▶ Empezar entrenamiento de equipo</b>. Se abre en la pestaña Entrenar como cualquier entrenamiento.'),
+    L('Do it any time that day, with your own weights. You can swap an exercise if your gym does not have the equipment.','Hazlo cuando quieras ese día, con tus propios pesos. Puedes cambiar un ejercicio si tu gimnasio no tiene el equipo.'),
+    L('Tap <b>Finish</b> when you are done. It checks off by itself, and the team sees your name and the time.','Toca <b>Terminar</b> al acabar. Se marca solo, y el equipo ve tu nombre y la hora.'),
+    L('No signal at the gym? It checks off as soon as your phone is back online.','¿Sin señal en el gimnasio? Se marca en cuanto tu teléfono vuelva a tener internet.')])}
+  ${sec('🎯 '+L('Boards and the weekly challenge','Clasificaciones y el reto semanal'),[
+    L('<b>🎯 Challenge</b>: this week\'s challenge and the team total. It runs Monday to Sunday.','<b>🎯 Reto</b>: el reto de esta semana y el total del equipo. Va de lunes a domingo.'),
+    L('The challenge is <b>💪 Most workouts</b>, <b>🏋️ Most volume</b> (weight × reps) or <b>📈 Biggest strength gain</b>. Every workout counts, not just team workouts.','El reto es <b>💪 Más entrenamientos</b>, <b>🏋️ Más volumen</b> (peso × repeticiones) o <b>📈 Mayor aumento de fuerza</b>. Cuenta todo entrenamiento, no solo los de equipo.'),
+    L('<b>🏆 Strength</b>: the team ranked by strength score. <b>📈 This week</b>: who got stronger since Monday.','<b>🏆 Fuerza</b>: el equipo ordenado por puntuación de fuerza. <b>📈 Esta semana</b>: quién se hizo más fuerte desde el lunes.')])}
+  ${sec('⚙️ '+L('Team settings (leader)','Ajustes del equipo (líder)'),[
+    L('<b>Weekly challenge</b>: pick 🔄 Rotate each week (it changes every Monday) or lock in one challenge.','<b>Reto semanal</b>: elige 🔄 Cambiar cada semana (cambia cada lunes) o fija un solo reto.'),
+    L('<b>Rename</b> the team, or make a <b>new join code</b> so the old one stops working.','<b>Renombra</b> el equipo, o crea un <b>código nuevo</b> para que el anterior deje de funcionar.'),
+    L('<b>Members</b>: remove someone from the team.','<b>Miembros</b>: quita a alguien del equipo.'),
+    L('<b>Delete team</b> removes it for everyone.','<b>Eliminar equipo</b> lo borra para todos.')])}
+  ${sec('🚪 '+L('Leaving and privacy','Salir y privacidad'),[
+    L('Tap 🚪 Leave team anytime. If the leader leaves, the member who joined first becomes the leader.','Toca 🚪 Salir del equipo cuando quieras. Si el líder sale, el miembro que entró primero será el líder.'),
+    L("Teammates see your name, rank, score, this week's workouts and volume, and when you finished the team workout, even if you're hidden from Global. They never see your workouts' details, food, body weight or email.",'Tus compañeros ven tu nombre, rango, puntuación, entrenamientos y volumen de la semana, y cuándo terminaste el entrenamiento de equipo, aunque estés oculto de Global. Nunca ven los detalles de tus entrenamientos, comida, peso ni correo.')])}
+  <button class="btn primary" style="margin-top:14px" data-a="close">${L('Got it','Entendido')}</button></div>`);}
+const tmCur=()=>{const id=SUB.team;return ON.tv&&ON.tv[id]&&ON.tv[id].d;};
+function tmRefresh(){ON.tl=null;if(ON.tv)ON.tv={};render();}
+function tmNewForm(err){showModal(`<div data-notr="1"><div class="sheethead"><h3>🪖 ${L('Create a team','Crear un equipo')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  <label class="lbl">${L('Team name','Nombre del equipo')}</label><input type="text" id="tmname" maxlength="30" placeholder="${L('e.g. 1st Plt Weapons','ej. 1er Pelotón')}" autocomplete="off">
+  <p class="muted small">${L("3–30 letters or numbers. You'll be the leader: you pick the challenge and post team workouts.",'De 3 a 30 letras o números. Serás el líder: eliges el reto y publicas los entrenamientos de equipo.')}</p>
+  ${err?`<div class="card small" style="margin:8px 0">${err}</div>`:''}<button class="btn primary" data-a="tmnewgo">${L('Create team','Crear equipo')}</button></div>`);setTimeout(()=>{const i=$('#tmname');if(i)i.focus();},50);}
+async function tmNewGo(b){const n=($('#tmname').value||'').trim();b.disabled=true;
+  try{const r=await rpc('team_create',{p_name:n});closeModal();SUB.team=r.id;tmRefresh();toast(L(`Team created. Share the code ${r.code} so people can join.`,`Equipo creado. Comparte el código ${r.code} para que se unan.`));statDay('team-created');}
+  catch(e){const m=e.message||'';tmNewForm(/team limit/.test(m)?L("You're on 3 teams already. Leave one first.",'Ya estás en 3 equipos. Sal de uno primero.'):/bad team name/.test(m)?L('Use 3–30 letters, numbers or spaces.','Usa de 3 a 30 letras, números o espacios.'):onErr(e));}}
+function tmJoinForm(err){showModal(`<div data-notr="1"><div class="sheethead"><h3>🔑 ${L('Join a team','Unirme a un equipo')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  <label class="lbl">${L('Team code','Código del equipo')}</label><input type="text" id="tmcode" maxlength="9" placeholder="TEAM-XXXX" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase">
+  ${err?`<div class="card small" style="margin:8px 0">${err}</div>`:''}<button class="btn primary" data-a="tmjoingo">${L('Join','Unirme')}</button></div>`);setTimeout(()=>{const i=$('#tmcode');if(i)i.focus();},50);}
+async function tmJoinGo(b){let c=($('#tmcode').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c.startsWith('TEAM'))c='TEAM'+c;c='TEAM-'+c.slice(4);b.disabled=true;
+  try{const r=await rpc('team_join',{p_code:c});
+    if(r.r==='joined'||r.r==='already'){closeModal();SUB.team=r.id;tmRefresh();toast(r.r==='joined'?L(`You joined ${r.name} 🪖`,`Te uniste a ${r.name} 🪖`):L("You're already on that team",'Ya estás en ese equipo'));if(r.r==='joined')statDay('team-joined');return;}
+    tmJoinForm({not_found:L('No team has that code. Check it and try again.','Ningún equipo tiene ese código. Revísalo e inténtalo de nuevo.'),limit:L("You're on 3 teams already. Leave one first.",'Ya estás en 3 equipos. Sal de uno primero.'),full:L('That team is full (100 members).','Ese equipo está lleno (100 miembros).')}[r.r]||r.r);}
+  catch(e){tmJoinForm(onErr(e));}}
+function tmPlus(){showModal(`<div data-notr="1"><div class="sheethead"><h3>🪖 ${L('Add a team','Agregar un equipo')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  <button class="btn primary" data-a="tmnew">＋ ${L('Create a team','Crear un equipo')}</button><button class="btn ghost" data-a="tmjoin">🔑 ${L('Join with a code','Unirme con un código')}</button></div>`);}
+async function tmShare(){const d=tmCur();if(!d)return;const text=L(`Join my team "${d.name}" on Forge 🪖\nOpen Forge → Progress → Leaderboard → Teams → Join, and use code: ${d.code}`,`Únete a mi equipo "${d.name}" en Forge 🪖\nAbre Forge → Progreso → Clasificación → Equipos → Unirme, y usa el código: ${d.code}`);
+  if(navigator.share){try{await navigator.share({text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(text);toast(L('Copied. Paste it in a text or group chat.','Copiado. Pégalo en un mensaje o chat de grupo.'));}catch(e){toast(d.code);}}
+function tmSetForm(){const d=tmCur();if(!d||!d.owner)return;const CH=TM_CH();
+  showModal(`<div data-notr="1"><div class="sheethead"><h3>⚙️ ${esc(d.name)}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div><p class="muted small" style="margin-top:0">${L('You lead this team.','Tú diriges este equipo.')}</p>
+  <label class="lbl">${L('Weekly challenge','Reto semanal')}</label>
+  <div class="chips">${[['rotate','🔄 '+L('Rotate each week','Cambiar cada semana')]].concat(Object.keys(CH).map(k=>[k,CH[k][0]+' '+CH[k][1]])).map(([k,l])=>`<button class="chip ${d.chal_set===k?'on':''}" data-a="tmchal" data-k="${k}">${l}</button>`).join('')}</div>
+  <p class="muted small">${d.chal_set==='rotate'?L(`Rotating: workouts, then volume, then strength gain, changing every Monday. This week: ${CH[d.chal][1]}.`,`Rotando: entrenamientos, luego volumen, luego aumento de fuerza, cambia cada lunes. Esta semana: ${CH[d.chal][1]}.`):L('The same challenge every week until you change it.','El mismo reto cada semana hasta que lo cambies.')}</p>
+  <label class="lbl">${L('Team name','Nombre del equipo')}</label><div style="display:flex;gap:6px"><input type="text" id="tmrn" maxlength="30" value="${esc(d.name)}"><button class="btn ghost" style="width:auto;margin:0" data-a="tmrename">${L('Save','Guardar')}</button></div>
+  <button class="btn ghost" data-a="tmcode">🔄 ${L('New join code (the old one stops working)','Nuevo código (el anterior deja de funcionar)')}</button>
+  <label class="lbl">${L('Members','Miembros')} (${(d.members||[]).length})</label>
+  ${(d.members||[]).map(m=>`<div class="tmrow"><span>${esc(m.name)}${m.lead?' ⭐':''}</span>${m.me||m.lead?'':`<button class="linkbtn" data-a="tmkick" data-n="${esc(m.name)}">${L('Remove','Quitar')}</button>`}</div>`).join('')}
+  <button class="btn ghost" style="color:var(--bad);margin-top:12px" data-a="tmdel">🗑️ ${L('Delete team','Eliminar equipo')}</button></div>`);}
+async function tmSet(args,msg){const d=tmCur();if(!d)return;try{await rpc('team_set',Object.assign({p_team:d.id,p_name:null,p_chal:null,p_newcode:false},args));delete ON.tv[d.id];ON.tl=null;
+  await new Promise(r=>{const id=d.id;rpc('team_view',{p_team:id,p_day:dk(Date.now()),p_mon:tmMon()}).then(v=>{ON.tv[id]={t:Date.now(),d:v};}).finally(r);});
+  if(msg)toast(msg);render();tmSetForm();}catch(e){toast(/blocked name/.test(e.message||'')?L("That name isn't allowed. Try another.",'Ese nombre no está permitido. Prueba otro.'):/bad team name/.test(e.message||'')?L('Use 3–30 letters, numbers or spaces.','Usa de 3 a 30 letras, números o espacios.'):onErr(e));}}
+async function tmKick(n){const d=tmCur();if(!d||!ask(L(`Remove ${n} from the team?`,`¿Quitar a ${n} del equipo?`)))return;
+  try{await rpc('team_kick',{p_team:d.id,p_name:n});delete ON.tv[d.id];tmSet({},L(`${n} was removed`,`Se quitó a ${n}`));}catch(e){toast(onErr(e));}}
+async function tmDel(){const d=tmCur();if(!d||!ask(L(`Delete ${d.name} for everyone? This can't be undone.`,`¿Eliminar ${d.name} para todos? No se puede deshacer.`)))return;
+  try{await rpc('team_delete',{p_team:d.id});closeModal();SUB.team=null;tmRefresh();toast(L('Team deleted','Equipo eliminado'));}catch(e){toast(onErr(e));}}
+async function tmLeave(){const d=tmCur();if(!d||!ask(d.owner?L(`Leave ${d.name}? The member who joined first becomes the leader.`,`¿Salir de ${d.name}? El miembro que entró primero será el líder.`):L(`Leave ${d.name}?`,`¿Salir de ${d.name}?`)))return;
+  try{await rpc('team_leave',{p_team:d.id});SUB.team=null;tmRefresh();toast(L('You left the team','Saliste del equipo'));}catch(e){toast(onErr(e));}}
+// leader: post a workout for today or tomorrow
+function tmPostForm(){const d=tmCur();if(!d||!d.owner)return;ON.tpDay=ON.tpDay||'today';
+  showModal(`<div data-notr="1"><div class="sheethead"><h3>📋 ${L('Post a team workout','Publicar un entrenamiento de equipo')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  <p class="muted small" style="margin-top:0">${L('Everyone does it on their own, any time that day, and it checks off when they finish.','Cada quien lo hace por su cuenta, cuando quiera ese día, y se marca al terminar.')}</p>
+  <label class="lbl">${L('Day','Día')}</label><div class="chips">${[['today',L('Today','Hoy')],['tomorrow',L('Tomorrow','Mañana')]].map(([k,l])=>`<button class="chip ${ON.tpDay===k?'on':''}" data-a="tmday" data-k="${k}">${l}</button>`).join('')}</div>
+  <button class="btn ghost" data-a="tmgen">⚡ ${L('Generate one for me','Generar uno por mí')}</button>
+  <button class="btn ghost" data-a="tmsaved">📁 ${L('Pick from my saved workouts','Elegir de mis entrenamientos guardados')}</button>
+  ${(S.workouts||[]).length?`<button class="btn ghost" data-a="tmlast">🕘 ${L('Use my last workout','Usar mi último entrenamiento')}</button>`:''}
+  <button class="btn ghost" data-a="tmbuild">🛠️ ${L('Build one','Crear uno')}</button>
+  <p class="muted small">${L('Each person uses their own weights and can swap an exercise for their equipment. It still counts when they finish it.','Cada persona usa sus propios pesos y puede cambiar un ejercicio según su equipo. Cuenta igual al terminarlo.')}</p></div>`);}
+function tmConfirm(t){ON.tpT=t;const it=t.items.filter(x=>EX(x.id));
+  showModal(`<div data-notr="1"><div class="sheethead"><h3>📋 ${L('Post for','Publicar para')} ${ON.tpDay==='tomorrow'?L('tomorrow','mañana'):L('today','hoy')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  <label class="lbl">${L('Title','Título')}</label><input type="text" id="tmtitle" maxlength="60" value="${esc(t.name||L('Team workout','Entrenamiento de equipo'))}">
+  <ul class="tplprev">${it.map(x=>`<li>${esc(tr(EX(x.id).name))} <span class="muted">· ${x.n} ${L(x.n===1?'set':'sets',x.n===1?'serie':'series')}</span></li>`).join('')}</ul>
+  <button class="btn primary" data-a="tmpostgo">📋 ${L('Post to the team','Publicar al equipo')}</button><button class="btn ghost" data-a="tmpost">${L('Back','Atrás')}</button></div>`);}
+function tmGen(){const g=generate('auto');if(!g.list.length){toast(L('No exercises match your equipment','Ningún ejercicio coincide con tu equipo'));return;}
+  const ents=g.list.map(newEntry);tmConfirm({name:L('Team workout','Entrenamiento de equipo'),items:ents.map(e=>({id:e.exId,n:Math.max(1,e.sets.length)}))});}
+function tmSaved(){const ts=(S.templates||[]).filter(t=>t.items&&t.items.length);
+  if(!ts.length){toast(L('No saved workouts yet. Build one or use your last workout.','Todavía no hay entrenamientos guardados. Crea uno o usa el último.'));return;}
+  showModal(`<div data-notr="1"><div class="sheethead"><h3>📁 ${L('Pick a workout','Elige un entrenamiento')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
+  ${ts.map(t=>`<button class="btn ghost" data-a="tmsavedpick" data-id="${esc(t.id)}">${esc(t.name)} <span class="muted small">· ${t.items.length} ${L('exercises','ejercicios')}</span></button>`).join('')}<button class="btn ghost" data-a="tmpost">${L('Back','Atrás')}</button></div>`);}
+function tmLast(){const w=(S.workouts||[])[S.workouts.length-1];if(!w)return;
+  tmConfirm({name:L('Team workout','Entrenamiento de equipo'),items:w.exercises.filter(e=>EX(e.exId)&&e.sets&&e.sets.length).map(e=>({id:e.exId,n:e.sets.length,...(e.ss?{ss:e.ss}:{})}))});}
+async function tmPostGo(b){const d=tmCur(),t=ON.tpT;if(!d||!t)return;const title=($('#tmtitle').value||'').trim()||L('Team workout','Entrenamiento de equipo');
+  const day=dk(Date.now()+(ON.tpDay==='tomorrow'?864e5:0)),code=tplEncode({name:title,items:t.items.map(({sets,...x})=>x)});b.disabled=true;
+  try{await rpc('team_post',{p_team:d.id,p_day:day,p_title:title,p_data:code});closeModal();delete ON.tv[d.id];render();pushRun();
+    toast(ON.tpDay==='tomorrow'?L('Posted for tomorrow 📋','Publicado para mañana 📋'):L('Posted. Your team can start it now 📋','Publicado. Tu equipo ya puede empezarlo 📋'));statDay('team-workout-posted');}
+  catch(e){b.disabled=false;toast(onErr(e));}}
+async function tmUnpost(){const d=tmCur();if(!d||!ask(L("Remove today's team workout?",'¿Quitar el entrenamiento de equipo de hoy?')))return;
+  try{await rpc('team_post',{p_team:d.id,p_day:dk(Date.now()),p_title:'',p_data:null});delete ON.tv[d.id];render();}catch(e){toast(onErr(e));}}
+function tmStart(){const d=tmCur();if(!d||!d.tw)return;const it=tmItems(d.tw.data);if(!it){toast(L("Couldn't open this workout. Update Forge and try again.",'No se pudo abrir. Actualiza Forge e inténtalo de nuevo.'));return;}
+  if(S.active&&!ask(L('This will close the workout you have open. Continue?','Esto cerrará el entrenamiento que tienes abierto. ¿Continuar?')))return;
+  S.custom=S.custom||[];(it.cust||[]).forEach(c=>{if(!S.custom.some(x=>x.id===c.id))S.custom.push(c);});
+  tab='workout';tplStart({name:d.tw.title,items:it.items.map(({sets,...x})=>x)});if(S.active){S.active.team={id:d.id,day:d.tw.day};save();}statDay('team-workout-started');}
+// marks the team workout done after finishing it; kept and retried if the phone is offline
+function tmDone(t){let q=[];try{q=JSON.parse(localStorage.getItem('forge-tdq')||'[]')||[];}catch(e){}
+  if(!q.some(x=>x.id===t.id&&x.day===t.day))q.push(t);try{localStorage.setItem('forge-tdq',JSON.stringify(q));}catch(e){}tmRetry(true);}
+function tmRetry(now){if(!signedIn()||ON.tdBusy)return;let q=[];try{q=JSON.parse(localStorage.getItem('forge-tdq')||'[]')||[];}catch(e){}
+  if(!q.length||(!now&&ON.tdT&&Date.now()-ON.tdT<60000))return;ON.tdBusy=1;ON.tdT=Date.now();
+  Promise.all(q.map(t=>rpc('team_done_mark',{p_team:t.id,p_day:t.day}).then(()=>null).catch(e=>e.status===0?t:null))).then(left=>{
+    try{localStorage.setItem('forge-tdq',JSON.stringify(left.filter(Boolean)));}catch(e){}
+    q.forEach(t=>{if(ON.tv)delete ON.tv[t.id];});if(now)toast(L('✅ Team workout checked off','✅ Entrenamiento de equipo marcado'));}).finally(()=>{ON.tdBusy=0;onRerender('board','ranks','progress');});}
 function vBoard(){
   const head=simple()?'<h1>Progress</h1>':'<h1>Ranks</h1>';
   if(!signedIn())return head+`<div class="card" data-notr="1" style="text-align:center"><div style="font-size:40px">🏆</div><h3>${L('Leaderboard','Clasificación')}</h3>
     <p class="muted small">${L('See how you stack up against everyone in your weight class, and race your friends. Sign in with your email to join. No password needed.','Mira cómo te comparas con todos en tu categoría de peso y compite con tus amigos. Entra con tu correo para unirte. Sin contraseña.')}</p>
     <button class="btn primary" data-a="acsign">${L('Sign in with email','Entrar con correo')}</button>
     <p class="muted small" style="margin:10px 0 0">${L('Only your name, rank badge, score, sex, weight class and best big lifts are shown.','Solo se muestran tu nombre, insignia de rango, puntuación, sexo, categoría de peso y tus mejores levantamientos.')}</p></div>`;
-  const v=SUB.lbv||'global';
-  let h=head+segBar('lbv',[['global','🌎 '+L('Global','Global')],['friends','👥 '+L('Friends','Amigos')]],v,'sm');
+  const adm=!!(ON.me&&ON.me.admin),v=(SUB.lbv==='all'&&!adm)?'global':(SUB.lbv||'global');
+  let h=head+segBar('lbv',[['global','🌎 '+L('Global','Global')],['friends','👥 '+L('Friends','Amigos')],['teams','🪖 '+L('Teams','Equipos')]].concat(adm?[['all','🛡️']]:[]),v,'sm');
   if(ON.me&&!ON.me.name)h+=`<div class="card lbhidcard" data-notr="1"><p class="small" style="margin:0">🏷️ <b>${ON.me.renamed?L('Your leaderboard name was removed in a review.','Tu nombre en la clasificación se quitó en una revisión.'):L('Pick a leaderboard name to show up.','Elige un nombre para aparecer en la clasificación.')}</b> ${ON.me.renamed?L('Pick a new one to show up again.','Elige uno nuevo para volver a aparecer.'):''}</p><button class="btn primary" style="margin:8px 0 0" data-a="acname">${L('Pick a name','Elegir nombre')}</button></div>`;
+  if(v==='all')return h+vAllUsers();
+  if(v==='teams')return h+vTeams();
   if(v==='global'){
     const kd=SUB.lbk||'overall',sx=SUB.lbsx||lbSex(),wc=SUB.lbwc!=null?SUB.lbwc:lbClass(sx),key=kd+sx+wc,c=ON.board[key];
     h+=`<div class="chips lbchips" data-notr="1">${LB_KINDS().map(([k,l])=>`<button class="chip ${kd===k?'on':''}" data-a="lbk" data-k="${k}">${l}</button>`).join('')}</div>
@@ -7631,7 +7925,7 @@ function vBoard(){
   const f=ON.friends;
   if(!f||Date.now()-ON.frT>60000){if(!ON.busy.fr){ON.busy.fr=1;
     Promise.all([rpc('friends_board'),onMe()]).then(([d])=>{ON.friends=d;ON.frT=Date.now();}).catch(e=>{ON.friends={err:onErr(e)};ON.frT=Date.now();}).finally(()=>{ON.busy.fr=0;onRerender('board');});}}
-  if(!f)return h+`<div class="card muted small" style="text-align:center">${L('Loading…','Cargando…')}</div>`;
+  if(!f)return h+`<div class="card muted small frload" style="text-align:center">${L('Loading…','Cargando…')}</div>`;
   if(f.err)return h+`<div class="card"><p class="muted small" style="margin:0">${f.err}</p><button class="btn ghost" data-a="lbrefresh">${L('Try again','Intentar de nuevo')}</button></div>`;
   if((f.incoming||[]).length)h+=`<div class="card" data-notr="1"><h3>📨 ${L('Friend requests','Solicitudes de amistad')}</h3>${f.incoming.map(n=>`<div class="lbrow"><span class="lbnm"><b>${esc(n)}</b></span><button class="btn primary" style="width:auto;margin:0 6px 0 0;padding:7px 12px" data-a="frok" data-n="${esc(n)}">${L('Accept','Aceptar')}</button><button class="btn ghost" style="width:auto;margin:0;padding:7px 12px" data-a="frno" data-n="${esc(n)}">${L('Decline','Rechazar')}</button></div>`).join('')}</div>`;
   const bd=(f.board||[]).map((r,i)=>Object.assign({pos:i+1},r));
@@ -7647,11 +7941,11 @@ function frAddForm(msg){showModal(`<div data-notr="1"><div class="sheethead"><h3
   ${msg?`<div class="calcbox" style="margin-top:8px">${msg}</div>`:''}
   <button class="btn primary" data-a="fraddgo">${L('Send request','Enviar solicitud')}</button></div>`);setTimeout(()=>{const f=$('#frcode');if(f)f.focus();},50);}
 async function frAdd(){let c=($('#frcode').value||'').toUpperCase().replace(/\s/g,'');if(c&&!c.startsWith('FORGE-'))c='FORGE-'+c.replace(/^FORGE/,'');
-  try{const r=await rpc('friend_add',{p_code:c});
+  try{const r=await rpc('friend_add',{p_code:c});pushRun();
     const M={sent:L('Request sent. They show up here once they accept.','Solicitud enviada. Aparece aquí cuando acepte.'),accepted:L("You're now friends!",'¡Ya son amigos!'),already:L("You've already added them.",'Ya lo agregaste.'),self:L("That's your own code.",'Ese es tu propio código.'),not_found:L('No one has that code. Check it and try again.','Nadie tiene ese código. Revísalo e inténtalo de nuevo.'),limit:L('Too many requests waiting. Wait for some to accept.','Demasiadas solicitudes pendientes. Espera a que acepten.')};
     if(r==='sent'||r==='accepted'){closeModal();toast(M[r]);ON.frT=0;render();}else frAddForm(M[r]||onErr());}
   catch(e){frAddForm(onErr(e));}}
-async function frRespond(n,ok){try{await rpc('friend_respond',{p_name:n,p_accept:ok});ON.frT=0;render();}catch(e){toast(onErr(e));}}
+async function frRespond(n,ok){try{await rpc('friend_respond',{p_name:n,p_accept:ok});ON.frT=0;render();if(ok)pushRun();}catch(e){toast(onErr(e));}}
 async function frShare(){const code=ON.me&&ON.me.code;if(!code)return;
   const t=L(`Add me on Forge! My friend code is ${code}. Open Forge → Progress → Leaderboard → Friends → Add a friend.`,`¡Agrégame en Forge! Mi código de amigo es ${code}. Abre Forge → Progreso → Clasificación → Amigos → Agregar amigo.`)+' '+location.origin+location.pathname;
   if(navigator.share){try{await navigator.share({text:t});return;}catch(e){if(e.name==='AbortError')return;}}
@@ -7678,12 +7972,13 @@ function repForm(n){showModal(`<div data-notr="1"><div class="sheethead"><h3>�
   <button class="btn ghost muted" data-a="close">${L('Cancel','Cancelar')}</button></div>`);}
 async function repSend(b){b.disabled=true;const n=b.dataset.n;
   try{const r=await rpc('report_player',{p_name:n,p_reason:b.dataset.k});closeModal();
-    if(r==='held'){devNote('reports',n,'reports');ON.board={};render();}
+    if(r==='held'){devNote('reports',n,'reports');ON.board={};render();pushRun();}
     toast(r==='already'?L('You already reported this player.','Ya reportaste a este jugador.'):r==='limit'?L("You've sent a lot of reports today. Try again tomorrow.",'Enviaste muchos reportes hoy. Inténtalo mañana.'):L('Thanks. Your report was sent.','Gracias. Tu reporte se envió.'));}
   catch(e){b.disabled=false;toast(onErr(e));}}
 // ---------- review screen (Forge admin only; the server checks it) ----------
 async function admQueue(q){if(!q){showModal(`<div data-notr="1"><div class="sheethead"><h3>🛡️ ${L('Review players','Revisar jugadores')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div><p class="muted">${L('Loading…','Cargando…')}</p></div>`);
     try{q=await rpc('admin_queue');}catch(e){closeModal();toast(onErr(e));return;}}
+  try{ON.ogq=await rpc('admin_og');}catch(e){ON.ogq=ON.ogq||[];}
   const W={jump:L('Score jumped too fast','La puntuación subió demasiado rápido'),elite:L('Elite score (1,000+)','Puntuación élite (1,000+)'),lift:L('A lift that looks impossible','Un levantamiento que parece imposible'),liftjump:L('A lift jumped too fast','Un levantamiento subió demasiado rápido'),reports:L('Reported by 3 people','Reportado por 3 personas')};
   const lift=l=>{const p=[];for(const k of LB_LIFTS)if(l&&l[k])p.push(`${{bench:L('Bench','Banca'),squat:L('Squat','Sentadilla'),deadlift:L('Deadlift','Peso muerto')}[k]} ${(+l[k].r).toFixed(2)}× (${lbKg(+l[k].kg)})`);if(l&&l.pullup)p.push(L('Pull-ups','Dominadas')+' '+l.pullup.reps);return p.join(' · ');};
   const card=x=>`<div class="card" style="margin:0 0 10px;padding:12px">
@@ -7695,7 +7990,11 @@ async function admQueue(q){if(!q){showModal(`<div data-notr="1"><div class="shee
     <button class="btn ghost" style="margin:0;flex:1" data-a="adma" data-n="${esc(x.name)}" data-k="rename">🏷️ ${L('Reset name','Quitar nombre')}</button></div></div>`;
   showModal(`<div data-notr="1"><div class="sheethead"><h3>🛡️ ${L('Review players','Revisar jugadores')}</h3><button class="icon" data-a="close" aria-label="Close">✕</button></div>
   <p class="muted small" style="margin-top:0">${L('Approve puts them back on Global and accepts this score and these lifts. Keep hidden leaves them off Global (friends still see them). Reset name removes their name so they pick a new one.','Aprobar los regresa a Global y acepta esta puntuación y estos levantamientos. Mantener oculto los deja fuera de Global (sus amigos aún los ven). Quitar nombre borra su nombre para que elijan otro.')}</p>
-  ${(q||[]).length?q.map(card).join(''):`<p class="muted" style="text-align:center">✅ ${L('Nothing waiting for review.','Nada en espera de revisión.')}</p>`}</div>`);}
+  ${(ON.ogq||[]).length?`<div class="lsub">🏅 ${L('OG Testers list','Lista de Probadores OG')} (${ON.ogq.length})</div>${ON.ogq.map(r=>`<div class="card" style="margin:0 0 10px;padding:12px"><b>${r.kind==='remove'?'➖ '+L('Take off the list','Quitar de la lista'):'➕ '+L('Add to the list','Agregar a la lista')}: ${esc(r.name)}</b>${r.old?`<div class="muted small">${L('Replaces','Reemplaza a')} ${esc(r.old)}</div>`:''}${r.kind==='add'&&r.listed?`<div class="muted small">${L('Already on the list','Ya está en la lista')}</div>`:''}
+    <div style="display:flex;gap:6px;margin-top:8px"><button class="btn primary" style="margin:0;flex:1" data-a="admog" data-id="${r.id}" data-k="1">✅ ${r.kind==='remove'?L('Remove','Quitar'):L('Approve','Aprobar')}</button><button class="btn ghost" style="margin:0;flex:1" data-a="admog" data-id="${r.id}" data-k="0">✖ ${L('Decline','Rechazar')}</button></div></div>`).join('')}<div class="lsub">🛡️ ${L('Players','Jugadores')}</div>`:''}
+  ${(q||[]).length?q.map(card).join(''):`<p class="muted" style="text-align:center">✅ ${L('No players waiting for review.','No hay jugadores en espera de revisión.')}</p>`}</div>`);}
+async function admOg(b){b.disabled=true;try{ON.ogq=await rpc('admin_og_act',{p_id:+b.dataset.id,p_ok:b.dataset.k==='1'});toast(b.dataset.k==='1'?L('Done. The list is updated.','Listo. La lista se actualizó.'):L('Declined','Rechazado'));
+  onMe(true).then(()=>onRerender('settings')).catch(()=>{});admQueue(await rpc('admin_queue'));}catch(e){b.disabled=false;toast(onErr(e));}}
 async function admAct(b){const n=b.dataset.n,k=b.dataset.k;
   if(k==='rename'&&!ask(L(`Remove the name ${n}? They'll be asked to pick a new one.`,`¿Quitar el nombre ${n}? Se le pedirá que elija otro.`)))return;
   b.disabled=true;try{const q=await rpc('admin_act',{p_name:n,p_action:k});ON.board={};ON.frT=0;onMe(true).then(()=>onRerender('settings')).catch(()=>{});
@@ -7722,10 +8021,44 @@ function onClick(a,b){switch(a){
   case'frmap':SUB.frmap=b.dataset.k;frView(b.dataset.n);return true;
   case'lbv':SUB.lbv=b.dataset.k;render();return true;
   case'lbk':SUB.lbk=b.dataset.k;render();return true;
+  case'tmsel':SUB.team=b.dataset.k;render();return true;
+  case'tmb':SUB.tmb=b.dataset.k;render();return true;
+  case'tmnew':tmNewForm();return true;
+  case'tmnewgo':tmNewGo(b);return true;
+  case'tmjoin':tmJoinForm();return true;
+  case'tmjoingo':tmJoinGo(b);return true;
+  case'tmplus':tmPlus();return true;
+  case'tmshare':tmShare();return true;
+  case'tmset':tmSetForm();return true;
+  case'tmchal':tmSet({p_chal:b.dataset.k},L('Challenge updated','Reto actualizado'));return true;
+  case'tmrename':tmSet({p_name:($('#tmrn').value||'').trim()},L('Team renamed','Equipo renombrado'));return true;
+  case'tmcode':if(ask(L('Make a new join code? The old code stops working.','¿Crear un código nuevo? El anterior dejará de funcionar.')))tmSet({p_newcode:true},L('New code made','Código nuevo creado'));return true;
+  case'tmkick':tmKick(b.dataset.n);return true;
+  case'tmdel':tmDel();return true;
+  case'tmleave':tmLeave();return true;
+  case'tmpost':tmPostForm();return true;
+  case'tmday':ON.tpDay=b.dataset.k;tmPostForm();return true;
+  case'tmgen':tmGen();return true;
+  case'tmsaved':tmSaved();return true;
+  case'tmsavedpick':{const t=(S.templates||[]).find(x=>x.id===b.dataset.id);if(t)tmConfirm({name:t.name,items:t.items});return true;}
+  case'tmlast':tmLast();return true;
+  case'tmbuild':closeModal();bldOpen();setTimeout(()=>toast(L('Save it to My workouts, then come back and pick it from your saved workouts.','Guárdalo en Mis entrenamientos y luego vuelve a elegirlo de tus guardados.')),300);return true;
+  case'tmpostgo':tmPostGo(b);return true;
+  case'tmunpost':tmUnpost();return true;
+  case'tmstart':tmStart();return true;
+  case'tmhelp':tmHelp();return true;
+  case'pushon':pushOn(b);return true;
+  case'pushoff':pushOff();return true;
+  case'pushhow':pushHow();return true;
+  case'pushtest':pushTest(b);return true;
+  case'pushk':{const p=PS();p.k[b.dataset.k]=p.k[b.dataset.k]===false;save();render();pushSaveSoon();return true;}
+  case'pushrem':{const p=PS();p.rem.on=!p.rem.on;if(p.rem.on&&!(p.rem.days||[]).length)p.rem.days=[1,2,3,4,5];save();render();pushSaveSoon();return true;}
+  case'pushday':{const p=PS(),d=+b.dataset.k,ds=new Set(p.rem.days||[]);ds.has(d)?ds.delete(d):ds.add(d);p.rem.days=[...ds].sort();save();render();pushSaveSoon();return true;}
   case'lbrep':repForm(b.dataset.n);return true;
   case'lbrepgo':repSend(b);return true;
   case'admq':admQueue();return true;
   case'adma':admAct(b);return true;
+  case'admog':admOg(b);return true;
   case'lbsx':SUB.lbsx=b.dataset.k;SUB.lbwc=-1;render();return true;
   case'lbwc':SUB.lbwc=+b.dataset.k;render();return true;
   case'lbrefresh':ON.board={};ON.frT=0;ON.friends=null;render();return true;
@@ -7748,7 +8081,7 @@ function vSettings(){
   <div class="card">${prefsForm()}</div>`,cust:`
   <div class="card"><h3>Custom exercises</h3>${cust||'<p class="muted small">Add exercises the built-in list is missing.</p>'}<button class="btn ghost" data-a="newcustom">+ Add custom exercise</button></div>`,extras:`
   <div class="card" data-notr="1"><h3>${L('Workout tab','Pestaña Entrenar')}</h3><label class="ebrow" style="border:0;margin-top:0;padding-top:0"><span><b>${L('Weekly summary','Resumen semanal')}</b><span class="muted small">${L('A recap of last week at the start of each week.','Un resumen de la semana pasada al inicio de cada semana.')}</span></span><button class="tog ${S.settings.weekSumOff?'':'on'}" data-a="weeksumtog" aria-label="Weekly summary"><i></i></button></label><label class="ebrow"><span><b>🧠 ${L('Adaptive coaching','Entrenamiento adaptativo')}</b><span class="muted small">${L('Estimates first-time weights from your other lifts, uses how sets felt, changes rep ranges to break plateaus and adjusts weekly sets per muscle.','Calcula pesos de primera vez con tus otros ejercicios, usa cómo se sintieron las series, cambia rangos de reps para romper estancamientos y ajusta las series semanales por músculo.')}</span></span><button class="tog ${S.settings.adaptOff?'':'on'}" data-a="adapttog" aria-label="Adaptive coaching"><i></i></button></label><label class="ebrow"><span><b>🔥 ${L('Warm-up sets','Series de calentamiento')}</b><span class="muted small">${L('Suggests lighter ramp-up sets before heavy barbell lifts like squat, bench and deadlift.','Sugiere series más ligeras antes de levantamientos pesados con barra como sentadilla, press de banca y peso muerto.')}</span></span><button class="tog ${S.settings.wuOff?'':'on'}" data-a="wutog" aria-label="Warm-up sets"><i></i></button></label><label class="ebrow"><span><b>😴 ${L('Daily check-in','Chequeo diario')}</b><span class="muted small">${L('Before your first generated workout each day, answer 3 quick questions (sleep, soreness, energy) and Forge adjusts the workout.','Antes de tu primer entrenamiento generado del día, responde 3 preguntas rápidas (sueño, dolor, energía) y Forge ajusta el entrenamiento.')}</span></span><button class="tog ${S.settings.ckOff?'':'on'}" data-a="cktog" aria-label="Daily check-in"><i></i></button></label><label class="ebrow"><span><b>🎮 ${L('Game mode','Modo juego')}</b><span class="muted small">${L('Daily quests, XP and promotions through your branch\'s ranks. Unlock new accent colors, banners, backgrounds, card borders and effects.','Misiones diarias, XP y ascensos por los rangos de tu rama. Desbloquea colores, banners, fondos, bordes y efectos.')}</span></span><button class="tog ${S.settings.gameOn?'on':''}" data-a="gametog" aria-label="Game mode"><i></i></button></label>${S.settings.gameOn&&gIsCiv()?`<label class="ebrow"><span><b>🎖️ ${L('Rank branch','Rama de rangos')}</b><span class="muted small">${L('Pick whose ranks you climb in game mode. This only changes the rank names and badges.','Elige los rangos de qué rama subes en el modo juego. Solo cambia los nombres e insignias de los rangos.')}</span></span><select data-s="gameBranch" style="width:auto;max-width:150px">${BRANCHES.filter(b=>!['none','ng'].includes(b[0])).map(b=>`<option value="${b[0]}" ${(S.settings.gameBranch||'usmc')===b[0]?'selected':''}>${esc(L(b[1],b[2]))}</option>`).join('')}</select></label>`:''}${S.settings.gameOn?`<label class="ebrow"><span><b>🎞 ${L('Animated looks','Estilos animados')}</b><span class="muted small">${L('Play fire borders, RGB and other animated rewards even when Reduce Motion is on in your iPhone settings.','Mostrar bordes de fuego, RGB y otras recompensas animadas aunque Reducir movimiento esté activado en tu iPhone.')}${sysReduce()?' <b>'+L('Reduce Motion is on right now.','Reducir movimiento está activado ahora.')+'</b>':''}</span></span><button class="tog ${S.settings.motionAlways?'on':''}" data-a="motiontog" aria-label="Animated looks"><i></i></button></label>`:''}</div>`,priv:`
-  <div class="card" data-notr="1"><h3>${L('Privacy','Privacidad')}</h3><label class="ebrow" style="border:0;margin-top:0;padding-top:0"><span><b>${L('Send anonymous usage counts','Enviar conteos de uso anónimos')}</b><span class="muted small">${VL('Counts installs, app opens, your language and military branch, and which features get used (each at most once a day), to help improve Forge. Only the feature name is sent. No names, workouts, food, weight, injuries or health data are ever sent, and Field / vacation mode only counts that it was used, never its dates.','Cuenta instalaciones, aperturas, tu idioma y rama militar, y qué funciones se usan (cada una como máximo una vez al día), para mejorar Forge. Solo se envía el nombre de la función. Nunca se envían nombres, entrenamientos, comida, peso, lesiones ni datos de salud, y del Modo campo / vacaciones solo se cuenta que se usó, nunca sus fechas.','Counts installs, app opens, your language and military branch, and which features get used (each at most once a day), to help improve Forge. Only the feature name is sent. No names, workouts, food, weight, injuries or health data are ever sent, and Vacation mode only counts that it was used, never its dates.','Cuenta instalaciones, aperturas, tu idioma y rama militar, y qué funciones se usan (cada una como máximo una vez al día), para mejorar Forge. Solo se envía el nombre de la función. Nunca se envían nombres, entrenamientos, comida, peso, lesiones ni datos de salud, y del Modo vacaciones solo se cuenta que se usó, nunca sus fechas.')}</span></span><button class="tog ${S.settings.noStats?'':'on'}" data-a="statstog" aria-label="Send anonymous usage counts"><i></i></button></label></div>`,backup:`
+  <div class="card" data-notr="1"><h3>${L('Privacy','Privacidad')}</h3><label class="ebrow" style="border:0;margin-top:0;padding-top:0"><span><b>${L('Send anonymous usage counts','Enviar conteos de uso anónimos')}</b><span class="muted small">${VL('Counts installs, app opens, your language and military branch, and which features get used (each at most once a day), to help improve Forge, using GoatCounter and the Forge server with a random phone ID that is not linked to your account. Only the feature name is sent. No names, workouts, food, weight, injuries or health data are ever sent, and Field / vacation mode only counts that it was used, never its dates.','Cuenta instalaciones, aperturas, tu idioma y rama militar, y qué funciones se usan (cada una como máximo una vez al día), para mejorar Forge, con GoatCounter y el servidor de Forge usando un ID de teléfono aleatorio que no se vincula a tu cuenta. Solo se envía el nombre de la función. Nunca se envían nombres, entrenamientos, comida, peso, lesiones ni datos de salud, y del Modo campo / vacaciones solo se cuenta que se usó, nunca sus fechas.','Counts installs, app opens, your language and military branch, and which features get used (each at most once a day), to help improve Forge, using GoatCounter and the Forge server with a random phone ID that is not linked to your account. Only the feature name is sent. No names, workouts, food, weight, injuries or health data are ever sent, and Vacation mode only counts that it was used, never its dates.','Cuenta instalaciones, aperturas, tu idioma y rama militar, y qué funciones se usan (cada una como máximo una vez al día), para mejorar Forge, con GoatCounter y el servidor de Forge usando un ID de teléfono aleatorio que no se vincula a tu cuenta. Solo se envía el nombre de la función. Nunca se envían nombres, entrenamientos, comida, peso, lesiones ni datos de salud, y del Modo vacaciones solo se cuenta que se usó, nunca sus fechas.')}</span></span><button class="tog ${S.settings.noStats?'':'on'}" data-a="statstog" aria-label="Send anonymous usage counts"><i></i></button></label></div>`,backup:`
   <div class="card" data-notr="1"><h3>${L('Backup','Respaldo')}</h3><p class="muted small" style="margin-top:0">${signedIn()?L('You also have an online backup in your account (Settings → Account). A backup file is still a good extra copy.','También tienes un respaldo en línea en tu cuenta (Ajustes → Cuenta). Un archivo de respaldo sigue siendo una buena copia extra.'):L('Your data lives only on this phone. Removing the app from your Home Screen deletes it. Sign in under Account to also back it up online.','Tus datos viven solo en este teléfono. Quitar la app de tu pantalla de inicio los borra. Entra en Cuenta para también respaldarlos en línea.')}</p>
   <div class="lsub">💾 ${L('Backup file','Archivo de respaldo')}</div><p class="muted small" style="margin:2px 0 0">${L('Everything in one file: workouts, ranks, badges, looks, food, saved workouts and settings.','Todo en un archivo: entrenamientos, rangos, insignias, estilos, comida, entrenamientos guardados y ajustes.')}</p>
   <button class="btn primary" data-a="export">💾 ${L('Save backup file','Guardar archivo de respaldo')}</button><button class="btn ghost" data-a="import">📂 ${L('Restore from a file','Restaurar desde un archivo')}</button><input type="file" id="importfile" accept=".json,application/json,.txt,text/plain" hidden>
@@ -7758,12 +8091,12 @@ function vSettings(){
   <div class="card" data-notr="1"><h3>🔔 ${L('Reminders','Recordatorios')}</h3><p class="muted small" style="margin-top:0">${L('Workout days, water, food logging and your fitness test date, as alerts in your phone\'s Calendar.','Días de entrenamiento, agua, registro de comida y la fecha de tu prueba física, como alertas en el Calendario de tu teléfono.')}</p><button class="btn ghost" style="margin:0" data-a="remform">${L('Set up reminders','Configurar recordatorios')}</button></div>`,about:`
   <div class="card" data-notr="1"><h3>${L('About & legal','Acerca de y legal')}</h3><button class="btn ghost" style="margin-top:0" data-a="legal" data-k="terms">📄 ${L('Terms of Use & Health Disclaimer','Términos de uso y aviso de salud')}</button><button class="btn ghost" data-a="legal" data-k="privacy">🔒 ${L('Privacy Policy','Política de privacidad')}</button><button class="btn ghost" data-a="legal" data-k="credits">🙏 ${L('Credits & licenses','Créditos y licencias')}</button>${notAff()}</div>`,reset:`
   <div class="card"><button class="btn danger-ghost" style="margin-top:0" data-a="reset">Erase all data</button></div>`,ver:`
-  <p class="muted small" style="text-align:center" data-a="vertap">Forge version ${APP_VERSION}${S.settings.ownerPreview?' · 👁 preview':''}</p>`,og:ogCreditCard(),acct:acctCard()};
+  <p class="muted small" style="text-align:center" data-a="vertap">Forge version ${APP_VERSION}${S.settings.ownerPreview?' · 👁 preview':''}</p>`,og:ogCreditCard(),acct:acctCard(),notif:notifCard()};
   const smc=`<div class="card" data-notr="1"><label class="ebrow" style="border:0;margin-top:0;padding-top:0"><span><b>🧭 ${L('Simple mode','Modo simple')}</b><span class="muted small">${L('On: a cleaner app. Extra sections fold into a row you tap to open, and Settings is a short menu. Off: every section stays open all the time, with all 7 tabs at the bottom.','Encendido: una app más limpia. Las secciones extra se pliegan en una fila que tocas para abrir, y Ajustes es un menú corto. Apagado: todas las secciones quedan abiertas siempre, con las 7 pestañas abajo.')}</span></span><button class="tog ${simple()?'on':''}" data-a="simpletog" aria-label="Simple mode"><i></i></button></label></div>`;
-  if(!simple())return'<h1>Settings</h1>\n'+smc+C.tut+C.lang+C.swipe+C.inj+C.prefs+C.cust+C.extras+C.priv+C.og+C.acct+C.backup+C.rem+C.about+C.reset+C.ver;
+  if(!simple())return'<h1>Settings</h1>\n'+smc+C.tut+C.lang+C.swipe+C.inj+C.prefs+C.cust+C.extras+C.priv+C.og+C.acct+C.backup+C.notif+C.rem+C.about+C.reset+C.ver;
   const PG={profile:[L('Profile','Perfil'),()=>`<div class="card">${pfProfile()}</div>`],goal:[L('Goal & body','Meta y cuerpo'),()=>`<div class="card">${pfGoal()}</div>`],inj:[L('Injuries','Lesiones'),()=>C.inj],
     train:[L('Workouts','Entrenamientos'),()=>`<div class="card">${pfTrain()}</div>`],equip:[L('Equipment & gyms','Equipo y gimnasios'),()=>`<div class="card">${pfEquip()}</div>`],cust:[L('Custom exercises','Ejercicios personalizados'),()=>C.cust],
-    extras:[L('Workout tab extras','Extras de Entrenar'),()=>C.extras],lang:[L('Language & swiping','Idioma y deslizar'),()=>C.lang+C.swipe],remind:[L('Reminders','Recordatorios'),()=>C.rem],backup:[L('Backup','Respaldo'),()=>C.backup],acct:[L('Account & leaderboard','Cuenta y clasificación'),()=>C.acct],
+    extras:[L('Workout tab extras','Extras de Entrenar'),()=>C.extras],lang:[L('Language & swiping','Idioma y deslizar'),()=>C.lang+C.swipe],remind:[L('Reminders','Recordatorios'),()=>C.rem],notif:[L('Notifications','Notificaciones'),()=>C.notif],backup:[L('Backup','Respaldo'),()=>C.backup],acct:[L('Account & leaderboard','Cuenta y clasificación'),()=>C.acct],
     privacy:[L('Privacy','Privacidad'),()=>C.priv],og:[L('OG Testers','Probadores OG'),()=>C.og],about:[L('About & legal','Acerca de y legal'),()=>C.about+C.reset]};
   const pg=PG[SUB.set];
   if(pg)return`<div class="subhead" data-notr="1"><button class="linkbtn" data-a="setpg" data-k="">‹ ${L('Settings','Ajustes')}</button></div><h1 data-notr="1">${pg[0]}</h1>`+pg[1]();
@@ -7772,12 +8105,12 @@ function vSettings(){
   const row=(k,ic,t,d,a)=>`<button class="mrow" data-a="${a||'setpg'}" data-k="${k}"><span class="ic">${ic}</span><span class="tx"><b>${t}</b><span>${d}</span></span><span class="chev">›</span></button>`;
   return`<h1>Settings</h1>`+smc+`<div data-notr="1"><div class="grp">${L('You','Tú')}</div><div class="mlist">${row('acct','☁️',L('Account & leaderboard','Cuenta y clasificación'),signedIn()?L('Signed in','Sesión iniciada')+((sbSess()||{}).email?' · '+esc(sbSess().email):''):L('Optional: online backup, friends, leaderboard','Opcional: respaldo en línea, amigos, clasificación'))}${row('profile','👤',L('Profile','Perfil'),L('Sex, age, branch, vacation mode','Sexo, edad, rama, modo vacaciones'))}${row('goal','🎯',L('Goal & body','Meta y cuerpo'),[GN[st.goal]+(st.goal2&&st.goal2!==st.goal?' + '+GN[st.goal2]:''),EXN[st.exp],bodyW()?bodyW()+' '+U():''].filter(Boolean).join(' · '))}${row('inj','🩹',L('Injuries','Lesiones'),L('Skip exercises that load a hurt area','Omite ejercicios que cargan una zona lastimada'))}</div>
   <div class="grp">${L('Training','Entrenamiento')}</div><div class="mlist">${row('train','🏋️',L('Workouts','Entrenamientos'),L(`${st.count||5} exercises · ${st.weekGoal||4} a week · rest ${rest}`,`${st.count||5} ejercicios · ${st.weekGoal||4} por semana · descanso ${rest}`))}${row('equip','🧰',L('Equipment & gyms','Equipo y gimnasios'),L(`${(st.equip||[]).length} items checked`,`${(st.equip||[]).length} marcados`))}${row('cust','➕',L('Custom exercises','Ejercicios personalizados'),S.custom.length?L(`${S.custom.length} added`,`${S.custom.length} agregados`):L('Add one the list is missing','Agrega uno que falte'))}${row('extras','✨',L('Workout tab extras','Extras de Entrenar'),L('Weekly recap, coaching, warm-ups, check-in, game mode','Resumen semanal, entrenador, calentamiento, chequeo, modo juego'))}</div>
-  ${S.og?`<div class="grp">${L('OG Tester','Probador OG')}</div><div class="mlist">${row('og','🏅',L('OG Testers list','Lista de Probadores OG'),S.ogCredit&&S.ogCredit.name?L(`Sent as "${esc(S.ogCredit.name)}"`,`Enviado como "${esc(S.ogCredit.name)}"`):L('Choose if and how your name is shown','Elige si se muestra tu nombre y cómo'))}</div>`:''}<div class="grp">${L('App','App')}</div><div class="mlist">${row('lang','🌐',L('Language & swiping','Idioma y deslizar'),LANG()==='es'?'Español':'English')}${row('remind','🔔',L('Reminders','Recordatorios'),L('Workout, water and food alerts','Alertas de entrenamiento, agua y comida'))}${row('backup','💾',L('Backup','Respaldo'),st.lastBackup?L('Last backup','Último respaldo')+': '+new Date(+st.lastBackup).toLocaleDateString(LOC(),{month:'short',day:'numeric'}):L('No backup yet. Save one now and then','Aún sin respaldo. Guarda uno de vez en cuando'))}${row('','🎓',L('App tutorial','Tutorial de la app'),L('A 3-minute tour of every tab','Un recorrido de 3 minutos por cada pestaña'),'tutstart')}${row('privacy','🔒',L('Privacy','Privacidad'),L('Anonymous usage counts','Conteos de uso anónimos'))}${row('about','ℹ️',L('About & legal','Acerca de y legal'),L('Terms, privacy policy, credits, erase data','Términos, privacidad, créditos, borrar datos'))}</div></div>`+C.ver;
+  ${S.og?`<div class="grp">${L('OG Tester','Probador OG')}</div><div class="mlist">${row('og','🏅',L('OG Testers list','Lista de Probadores OG'),S.ogCredit&&S.ogCredit.name?L(`Sent as "${esc(S.ogCredit.name)}"`,`Enviado como "${esc(S.ogCredit.name)}"`):L('Choose if and how your name is shown','Elige si se muestra tu nombre y cómo'))}</div>`:''}<div class="grp">${L('App','App')}</div><div class="mlist">${row('lang','🌐',L('Language & swiping','Idioma y deslizar'),LANG()==='es'?'Español':'English')}${row('notif','📲',L('Notifications','Notificaciones'),PS().on&&pushOK()&&Notification.permission==='granted'?L('On','Activadas'):L('Team, friends, leaderboard and reminders','Equipos, amigos, clasificación y recordatorios'))}${row('remind','🔔',L('Reminders','Recordatorios'),L('Workout, water and food alerts','Alertas de entrenamiento, agua y comida'))}${row('backup','💾',L('Backup','Respaldo'),st.lastBackup?L('Last backup','Último respaldo')+': '+new Date(+st.lastBackup).toLocaleDateString(LOC(),{month:'short',day:'numeric'}):L('No backup yet. Save one now and then','Aún sin respaldo. Guarda uno de vez en cuando'))}${row('','🎓',L('App tutorial','Tutorial de la app'),L('A 3-minute tour of every tab','Un recorrido de 3 minutos por cada pestaña'),'tutstart')}${row('privacy','🔒',L('Privacy','Privacidad'),L('Anonymous usage counts','Conteos de uso anónimos'))}${row('about','ℹ️',L('About & legal','Acerca de y legal'),L('Terms, privacy policy, credits, erase data','Términos, privacidad, créditos, borrar datos'))}</div></div>`+C.ver;
 }
 
 // ---------- terms of use, health disclaimer, privacy policy, credits ----------
 // Public links: …/Forge/#terms and …/Forge/#privacy open these pages directly (for app store listings).
-const TERMS_V=1,LEGAL_DATE=['December 25, 2026','25 de diciembre de 2026'];
+const TERMS_V=1,LEGAL_DATE=['December 26, 2026','26 de diciembre de 2026'];
 const LEGAL={
 terms:{t:['Terms of Use & Health Disclaimer','Términos de uso y aviso de salud'],en:`
 <p><b>Please read this before you use Forge.</b> By using Forge you agree to these terms. If you don't agree, please don't use the app.</p>
@@ -7846,15 +8179,17 @@ privacy:{t:['Privacy Policy','Política de privacidad'],en:`
 <li>Backups you copy or export go only where you put them.</li>
 <li>Camera pictures for barcodes, nutrition labels and receipts are read on your phone and are not uploaded.</li></ul>
 <h4>What leaves your phone, and why</h4>
-<ul><li><b>Anonymous usage counts</b> (you can turn these off in Settings → Privacy): Forge sends feature names to GoatCounter, a privacy-focused analytics service, such as "app opened", "workout finished", your language and military branch, each feature at most once a day, plus your screen size. It never sends names, workouts, food, weight, injuries or other health data. Field mode only counts that it was used, never its dates.</li>
+<ul><li><b>Anonymous usage counts</b> (you can turn these off in Settings → Privacy): Forge sends feature names to GoatCounter, a privacy-focused analytics service, such as "app opened", "workout finished", your language and military branch, each feature at most once a day, plus your screen size. The same counts also go to Forge's own database (Supabase) with a random phone ID made by the app, your app version, and whether you use Simple mode, the home screen app and an account. That ID isn't linked to your account, name or email. It never sends names, workouts, food, weight, injuries or other health data. Field mode only counts that it was used, never its dates.</li>
 <li><b>Barcode lookups:</b> when you scan or type a barcode, the barcode number is sent to Open Food Facts to look up the food.</li>
-<li><b>Idea box:</b> if you send an idea, your message, the app version and your language are sent to the developer through Web3Forms, plus your name and email only if you type them in.</li><li><b>OG Testers list:</b> if you choose to send a name for the list, that name, the app version and your language are sent to the developer through Web3Forms, and the name is shown in the app's OG Testers list. Ask to be removed anytime from the same screen.</li>
+<li><b>Idea box:</b> if you send an idea, your message, the app version and your language are sent to the developer through Web3Forms, plus your name and email only if you type them in.</li><li><b>OG Testers list:</b> if you choose to send a name for the list, it's saved in Forge's database (Supabase) with the random phone ID described above, and the developer gets an email through Web3Forms. Once the developer approves it, the name is shown in the app's OG Testers list. Ask to be removed anytime from the same screen.</li>
 <li><b>Loading the app and its parts:</b> the app is hosted on GitHub Pages, exercise photos load from GitHub, and the text reader for labels and receipts loads from the jsDelivr network.</li></ul>
 <p>Like any website, these services receive your device's IP address and basic browser information when your phone connects to them, and handle it under their own privacy policies. Forge does not add any personal information to these requests.</p>
 <h4>Optional account (sign in with email)</h4>
 <ul><li><b>What's stored:</b> your email address, an online backup of your Forge data (the same as a backup file, without progress photos), your leaderboard name, friend list and friend code, your strength score with your rank badge, sex, weight class and per-muscle ranks, your best bench press, squat and deadlift (as an estimated 1-rep max and × body weight), your most pull-ups, how much your score went up this week, and any reports you send about other players.</li>
 <li><b>Who sees it:</b> only you can read your email and backup. If "Show me on the global leaderboard" is on (it starts on, and you can turn it off anytime in Settings → Account), everyone signed in can see your leaderboard name, rank badge, strength score, sex, weight class, best lifts and weekly gain. Friends you accept can also see your per-muscle ranks. Your body weight itself isn't shown, but someone could work out a close estimate from a lift and its × body weight number. Your measurements, scans, food, injuries and photos are never shared.</li>
-<li><b>Reports and review:</b> reports are private; the player you report isn't told who sent it. To keep the board fair, a player is taken off the global board until the Forge admin reviews them if 3 people report them, their score or a lift jumps too fast, or a lift is past world-class level. The admin sees only their name, score, best lifts and the reason, never their email or backup.</li>
+<li><b>Notifications:</b> if you turn them on, your phone's push address (made by Apple, Google or your browser), your language, time zone, the alerts you picked and your reminder days and time are saved in Forge's database. If you're signed in, it's linked to your account so friend, team and leaderboard alerts reach you. Notifications are delivered through your phone maker's push service and only say things like who sent a friend request or posted a team workout. Turn them off anytime in Settings → Notifications, and they stop right away.</li>
+<li><b>Teams:</b> if you create or join a team, its members see your leaderboard name, rank badge, strength score, how many workouts you did this week and your total volume, your weekly strength gain, and the time you finished each team workout, even if you're hidden from Global. Leave a team anytime; deleting your account removes you from all teams.</li>
+<li><b>Reports and review:</b> reports are private; the player you report isn't told who sent it. To keep the board fair, a player is taken off the global board until the Forge admin reviews them if 3 people report them, their score or a lift jumps too fast, or a lift is past world-class level. The admin sees only their name, score, best lifts and the reason, never their email or backup. To count sign-ups, the admin can also see every leaderboard name with its score, when it joined and when it was last active, including names hidden from Global.</li>
 <li><b>Where:</b> stored with Supabase, a database service, on servers in the Americas.</li>
 <li><b>Deleting:</b> Settings → Account → Delete account erases your account, online backup, friends and leaderboard spot right away. Data on your phone stays until you erase it.</li></ul>
 <h4>Sharing workouts</h4>
@@ -7872,15 +8207,17 @@ es:`
 <li>Las copias de seguridad que copias o exportas solo van a donde tú las pongas.</li>
 <li>Las fotos de códigos de barras, etiquetas nutricionales y recibos se leen en tu teléfono y no se suben.</li></ul>
 <h4>Lo que sale de tu teléfono y por qué</h4>
-<ul><li><b>Conteos de uso anónimos</b> (puedes desactivarlos en Ajustes → Privacidad): Forge envía nombres de funciones a GoatCounter, un servicio de estadísticas enfocado en la privacidad, como "app abierta", "entrenamiento terminado", tu idioma y rama militar, cada función como máximo una vez al día, y el tamaño de tu pantalla. Nunca envía nombres, entrenamientos, comida, peso, lesiones ni otros datos de salud. Del Modo campo solo se cuenta que se usó, nunca sus fechas.</li>
+<ul><li><b>Conteos de uso anónimos</b> (puedes desactivarlos en Ajustes → Privacidad): Forge envía nombres de funciones a GoatCounter, un servicio de estadísticas enfocado en la privacidad, como "app abierta", "entrenamiento terminado", tu idioma y rama militar, cada función como máximo una vez al día, y el tamaño de tu pantalla. Los mismos conteos también van a la base de datos de Forge (Supabase) con un ID de teléfono aleatorio creado por la app, tu versión de la app y si usas el Modo simple, la app en la pantalla de inicio y una cuenta. Ese ID no se vincula a tu cuenta, nombre ni correo. Nunca envía nombres, entrenamientos, comida, peso, lesiones ni otros datos de salud. Del Modo campo solo se cuenta que se usó, nunca sus fechas.</li>
 <li><b>Búsqueda de códigos de barras:</b> cuando escaneas o escribes un código, el número se envía a Open Food Facts para buscar el alimento.</li>
-<li><b>Buzón de ideas:</b> si envías una idea, tu mensaje, la versión de la app y tu idioma se envían al desarrollador mediante Web3Forms, y tu nombre y correo solo si los escribes.</li><li><b>Lista de Probadores OG:</b> si decides enviar un nombre para la lista, ese nombre, la versión de la app y tu idioma se envían al desarrollador mediante Web3Forms, y el nombre se muestra en la lista de Probadores OG de la app. Pide que te quiten cuando quieras desde la misma pantalla.</li>
+<li><b>Buzón de ideas:</b> si envías una idea, tu mensaje, la versión de la app y tu idioma se envían al desarrollador mediante Web3Forms, y tu nombre y correo solo si los escribes.</li><li><b>Lista de Probadores OG:</b> si decides enviar un nombre para la lista, se guarda en la base de datos de Forge (Supabase) con el ID de teléfono aleatorio descrito arriba, y el desarrollador recibe un correo mediante Web3Forms. Cuando el desarrollador lo aprueba, el nombre se muestra en la lista de Probadores OG de la app. Pide que te quiten cuando quieras desde la misma pantalla.</li>
 <li><b>Carga de la app y sus partes:</b> la app está alojada en GitHub Pages, las fotos de ejercicios se cargan desde GitHub y el lector de texto para etiquetas y recibos se carga desde la red jsDelivr.</li></ul>
 <p>Como cualquier sitio web, estos servicios reciben la dirección IP de tu dispositivo e información básica del navegador cuando tu teléfono se conecta a ellos, y la manejan según sus propias políticas de privacidad. Forge no agrega información personal a estas solicitudes.</p>
 <h4>Cuenta opcional (entrar con correo)</h4>
 <ul><li><b>Qué se guarda:</b> tu correo, un respaldo en línea de tus datos de Forge (igual que un archivo de respaldo, sin fotos de progreso), tu nombre en la clasificación, tu lista y código de amigos, y tu puntuación de fuerza con tu insignia de rango, sexo, categoría de peso y rangos por músculo, tu mejor press de banca, sentadilla y peso muerto (como 1RM estimado y × peso corporal), tus dominadas máximas, cuánto subió tu puntuación esta semana y los reportes que envíes sobre otros jugadores.</li>
 <li><b>Quién lo ve:</b> solo tú puedes leer tu correo y tu respaldo. Si "Mostrarme en la clasificación global" está encendido (empieza encendido y puedes apagarlo cuando quieras en Ajustes → Cuenta), todos los que hayan entrado pueden ver tu nombre en la clasificación, insignia de rango, puntuación de fuerza, sexo, categoría de peso, mejores levantamientos y lo que subiste esta semana. Los amigos que aceptes también ven tus rangos por músculo. Tu peso corporal no se muestra, pero alguien podría calcular un valor cercano a partir de un levantamiento y su número × peso corporal. Nunca se comparten tus medidas, estudios, comida, lesiones ni fotos.</li>
-<li><b>Reportes y revisión:</b> los reportes son privados; al jugador reportado no se le dice quién lo envió. Para que la clasificación sea justa, un jugador sale de la clasificación global hasta que el administrador de Forge lo revise si 3 personas lo reportan, si su puntuación o un levantamiento sube demasiado rápido, o si un levantamiento supera el nivel de clase mundial. El administrador solo ve su nombre, puntuación, mejores levantamientos y el motivo, nunca su correo ni su respaldo.</li>
+<li><b>Notificaciones:</b> si las activas, se guardan en la base de datos de Forge la dirección de notificaciones de tu teléfono (creada por Apple, Google o tu navegador), tu idioma, zona horaria, los avisos que elegiste y los días y la hora de tu recordatorio. Si entraste con tu cuenta, se vincula a ella para que te lleguen los avisos de amigos, equipos y la clasificación. Las notificaciones se entregan mediante el servicio de notificaciones del fabricante de tu teléfono y solo dicen cosas como quién te envió una solicitud o publicó un entrenamiento de equipo. Desactívalas cuando quieras en Ajustes → Notificaciones y se detienen al instante.</li>
+<li><b>Equipos:</b> si creas o te unes a un equipo, sus miembros ven tu nombre en la clasificación, insignia de rango, puntuación de fuerza, cuántos entrenamientos hiciste esta semana y tu volumen total, tu aumento de fuerza semanal y la hora en que terminaste cada entrenamiento de equipo, aunque estés oculto de Global. Sal de un equipo cuando quieras; eliminar tu cuenta te quita de todos los equipos.</li>
+<li><b>Reportes y revisión:</b> los reportes son privados; al jugador reportado no se le dice quién lo envió. Para que la clasificación sea justa, un jugador sale de la clasificación global hasta que el administrador de Forge lo revise si 3 personas lo reportan, si su puntuación o un levantamiento sube demasiado rápido, o si un levantamiento supera el nivel de clase mundial. El administrador solo ve su nombre, puntuación, mejores levantamientos y el motivo, nunca su correo ni su respaldo. Para contar registros, el administrador también puede ver todos los nombres con su puntuación, cuándo entraron y cuándo estuvieron activos por última vez, incluso los ocultos de Global.</li>
 <li><b>Dónde:</b> se guarda en Supabase, un servicio de bases de datos, en servidores en América.</li>
 <li><b>Borrar:</b> Ajustes → Cuenta → Eliminar cuenta borra al instante tu cuenta, respaldo en línea, amigos y lugar en la clasificación. Los datos de tu teléfono se quedan hasta que los borres.</li></ul>
 <h4>Compartir entrenamientos</h4>
@@ -8152,7 +8489,9 @@ function finish(){
   const mtHtml=mtRes.length?`<div class="calcbox" data-notr="1" style="margin:0 0 12px">${mtRes.map(x=>`🧪 <b>${esc(tr(x.ex.name))}</b>: ${L('new max','nuevo máximo')} <b>${fmtN(x.b)} ${U()}</b> <span class="muted small">(${x.bs.r===1?L('heaviest single','sencilla más pesada'):L(`from ${fmtN(x.bs.w)} × ${x.bs.r}`,`con ${fmtN(x.bs.w)} × ${x.bs.r}`)})</span>`).join('<br>')}<div class="muted small" style="margin-top:4px">${L('Saved to My maxes. % of max weights now use it.','Guardado en Mis máximos. Los pesos por % del máximo ahora lo usan.')}</div></div>`:'';const reps=exs.reduce((n,e)=>{const x=EX(e.exId);return x&&x.inc!=='sec'&&x.inc!=='run'&&x.inc!=='cardio'?n+e.sets.reduce((q,s)=>q+(+s.r||0),0):n;},0);
   showModal(`<div class="sheethead"><h3>Workout saved 💪</h3></div>${mtHtml}${gFinishHtml(gRes)}${stkHtml}${autoHtml}${progHtml}${bHtml}${cHtml}${usHtml}<div class="stats"><div><b>${fmtDur(w.end-w.start)}</b><span>time</span></div><div><b>${sets}</b><span>sets</span></div>${reps?`<div><b>${reps}</b><span>reps</span></div>`:''}${v?`<div><b>${num(v)}</b><span>${U()} lifted</span></div>`:''}</div>${prs.length?'<h3>New records 🏆</h3>'+prs.map(p=>`<div class="pr">${p}</div>`).join(''):''}${upHtml}<div class="row"><button class="btn ghost" data-a="tplfromw" data-id="${esc(w.id)}">💾 Save to My workouts</button><button class="btn ghost" data-a="wshare" data-id="${esc(w.id)}">📤 ${L('Share','Compartir')}</button></div><button class="btn primary" data-a="close">Done</button>`);
   if(gOn())setTimeout(()=>gEffect(G().fx),250);
+  if(a.team&&exs.some(e=>e.sets&&e.sets.length))tmDone(a.team);
   onAfterWorkout();
+  pushAsk();
 }
 async function exportData(){
   const name='forge-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -8706,7 +9045,11 @@ const TUT=[
  {ch:'ranks',tab:'ranks',sel:'[data-a=rankshare]',box:'.row',t:['Share your ranks','Comparte tus rangos'],b:['Make a picture of your ranks to share, or copy them as text.','Crea una imagen de tus rangos para compartir o cópialos como texto.']},
  {ch:'ranks',tab:'ranks',sel:'[data-a=cmpopen]',t:['Compare with a friend','Compara con un amigo'],b:['Send your code to a friend and paste theirs to see your ranks and maxes side by side.','Envía tu código a un amigo y pega el suyo para ver sus rangos y máximos lado a lado.']},
  {ch:'ranks',tab:'ranks',sel:'[data-a=rkmuscle]',t:['Each muscle','Cada músculo'],b:['Tap any muscle to see its rank, what it takes to reach the next one, and the exercises that count for it.','Toca cualquier músculo para ver su rango, lo que falta para el siguiente y los ejercicios que cuentan.']},
- {ch:'ranks',tab:'board',sel:'[data-a=acsign],[data-a=lbv]',card:1,t:['🏆 Leaderboard','🏆 Clasificación'],b:['See where your strength score ranks against everyone your sex and weight class, or switch to <b>Friends</b> to race the people you add. The score comes from all your muscle ranks, scaled to body weight. Only your name, rank, score and weight class are shown.','Mira en qué lugar queda tu puntuación de fuerza frente a todos los de tu sexo y categoría de peso, o cambia a <b>Amigos</b> para competir con quienes agregues. La puntuación sale de todos tus rangos musculares, ajustados a tu peso. Solo se muestran tu nombre, rango, puntuación y categoría de peso.']},
+ {ch:'ranks',tab:'board',sub:{lbv:'global'},sel:'[data-a=acsign],[data-a=lbv]',card:1,t:['🏆 Leaderboard','🏆 Clasificación'],b:['See where your strength score ranks against everyone your sex and weight class. The score comes from all 19 muscle ranks, scaled to body weight, so training everything counts. Sign in with your email in Settings → Account to join, and turn off "Show me on the global leaderboard" anytime to hide.','Mira en qué lugar queda tu puntuación de fuerza frente a todos los de tu sexo y categoría de peso. La puntuación sale de tus 19 rangos musculares, ajustados a tu peso, así que todo cuenta. Entra con tu correo en Ajustes → Cuenta para unirte, y apaga "Mostrarme en la clasificación global" cuando quieras para ocultarte.']},
+ {ch:'ranks',tab:'board',sub:{lbv:'global'},sel:'[data-a=lbk]',box:'.lbchips',t:['Lift boards','Clasificaciones por ejercicio'],b:['Switch boards here: <b>Bench</b>, <b>Squat</b>, <b>Deadlift</b> and <b>Pull-ups</b> rank your best lift as × body weight so lighter lifters compete fairly, and <b>This week</b> ranks who gained the most since Monday. Tap a player to report an offensive name or fake lifts.','Cambia de clasificación aquí: <b>Banca</b>, <b>Sentadilla</b>, <b>Peso muerto</b> y <b>Dominadas</b> ordenan tu mejor levantamiento como × peso corporal para que los más ligeros compitan en igualdad, y <b>Esta semana</b> ordena a quién subió más desde el lunes. Toca a un jugador para reportar un nombre ofensivo o levantamientos falsos.']},
+ {ch:'ranks',tab:'board',sub:{lbv:'friends'},sel:'[data-a=fradd],.frload',card:1,t:['👥 Friends','👥 Amigos'],b:['Add friends with their friend code to race them here. Tap a friend to see their muscle map and compare every muscle rank with yours.','Agrega amigos con su código para competir con ellos aquí. Toca a un amigo para ver su mapa muscular y comparar cada rango con el tuyo.']},
+ {ch:'ranks',tab:'board',sub:{lbv:'teams'},sel:'[data-a=tmsel],[data-a=tmnew],.tmload,[data-a=acsign]',card:1,t:['🪖 Teams','🪖 Equipos'],b:['Make a team for your platoon, unit or gym crew, or join one with its code. Each team gets its own strength board and a weekly challenge (most workouts, most volume or biggest strength gain) that the leader picks or rotates every week. You can be on up to 3 teams. Tap <b>ⓘ How it works</b> for the full guide.','Crea un equipo para tu pelotón, unidad o grupo del gimnasio, o únete a uno con su código. Cada equipo tiene su propia clasificación de fuerza y un reto semanal (más entrenamientos, más volumen o mayor aumento de fuerza) que el líder elige o rota cada semana. Puedes estar en hasta 3 equipos. Toca <b>ⓘ Cómo funciona</b> para ver la guía completa.']},
+ {ch:'ranks',tab:'board',sub:{lbv:'teams'},sel:'.tmcard,[data-a=tmpost]',card:1,t:['📋 Team workout','📋 Entrenamiento de equipo'],b:['The team leader can post a workout for the day. Everyone does it on their own time with their own weights, and the team sees who finished it and when. Tap <b>Start team workout</b> and it checks off when you finish.','El líder del equipo puede publicar un entrenamiento para el día. Cada quien lo hace a su hora con sus propios pesos, y el equipo ve quién lo terminó y cuándo. Toca <b>Empezar entrenamiento de equipo</b> y se marca al terminar.']},
  // History
  {ch:'history',tab:'history',sel:'#view .card',t:['Your history','Tu historial'],b:['Every workout you finish lands here, with a calendar of the days you trained. Tap a workout to see every set, share it, save it to My workouts or delete it. Press and hold one to remove it quickly.','Cada entrenamiento que terminas queda aquí, con un calendario de los días que entrenaste. Toca uno para ver cada serie, compartirlo, guardarlo en Mis entrenamientos o borrarlo. Mantén presionado para quitarlo rápido.']},
  // Progress
@@ -8724,7 +9067,9 @@ const TUT=[
  {ch:'settings',tab:'settings',sub:{set:'extras'},sel:'[data-a=weeksumtog]',card:1,t:['Workout tab options','Opciones de la pestaña Entrenar'],b:['Turn the weekly recap, warm-ups, the daily check-in and other extras on or off.','Activa o desactiva el resumen semanal, calentamientos, el chequeo diario y otros extras.']},
  {ch:'settings',tab:'settings',sub:{set:'extras'},sel:'[data-a=gametog]',box:'.ebrow',t:['🎮 Game mode','🎮 Modo juego'],b:['Optional. Turn it on for daily quests and XP that promote you through military-style ranks. Rank-ups unlock things in your <b>Locker</b>: accent colors, effects, banners, card borders and backgrounds, including the Forge emblem or your own photo.','Opcional. Actívalo para misiones diarias y XP que te ascienden por rangos estilo militar. Los ascensos desbloquean cosas en tu <b>Casillero</b>: colores, efectos, banners, bordes y fondos, incluido el emblema de Forge o tu propia foto.']},
  {ch:'settings',tab:'settings',sub:{set:'acct'},sel:'[data-a=acsign],[data-a=acname]',card:1,t:['☁️ Account','☁️ Cuenta'],b:['Optional. Sign in with just your email (no password) to back up your data online after every workout, add friends with a friend code, and join the leaderboard. Forge works the same without it.','Opcional. Entra solo con tu correo (sin contraseña) para respaldar tus datos en línea después de cada entrenamiento, agregar amigos con un código y unirte a la clasificación. Forge funciona igual sin cuenta.']},
+ {ch:'settings',tab:'settings',sub:{set:'og'},sel:'[data-a=ogsend]',card:1,cond:()=>!!S.og,t:['🏅 OG Testers list','🏅 Lista de Probadores OG'],b:['Thanks for testing Forge! Send the name you want shown on the OG Testers list. It shows up once it\'s approved, and you can ask to be taken off anytime.','¡Gracias por probar Forge! Envía el nombre que quieres que aparezca en la lista de Probadores OG. Aparece en cuanto se aprueba, y puedes pedir que te quiten cuando quieras.']},
  {ch:'settings',tab:'settings',sub:{set:'backup'},sel:'[data-a=export]',card:1,t:['Back up your data','Respalda tus datos'],b:['Your data lives only on this phone. Save a backup file now and then so you never lose your history.','Tus datos viven solo en este teléfono. Guarda un respaldo de vez en cuando para no perder tu historial.']},
+ {ch:'settings',tab:'settings',sub:{set:'notif'},sel:'[data-a=pushon],[data-a=pushoff],[data-a=pushhow]',card:1,t:['🔔 Notifications','🔔 Notificaciones'],b:['Get alerts when your team posts a workout, a friend adds you, someone passes you on the leaderboard, and when it\'s time to train. Pick which ones and set your reminder days and time. On iPhone, open Forge from its Home Screen icon first.','Recibe avisos cuando tu equipo publique un entrenamiento, un amigo te agregue, alguien te rebase en la clasificación y cuando sea hora de entrenar. Elige cuáles y fija los días y la hora de tu recordatorio. En iPhone, abre Forge primero desde su ícono en la pantalla de inicio.']},
  {ch:'settings',tab:'settings',sub:{set:'remind'},sel:'[data-a=remform]',card:1,t:['Reminders','Recordatorios'],b:['Add workout, water and food reminders to your phone\'s Calendar.','Agrega recordatorios de entrenamiento, agua y comida al Calendario de tu teléfono.']},
  {ch:'settings',tab:'settings',sub:{set:''},sel:'[data-a=tutstart]',card:1,t:['See this tour again','Ve este recorrido otra vez'],b:['You can replay this tour from here anytime.','Puedes repetir este recorrido aquí cuando quieras.']},
  {tab:'workout',t:["You're all set! 💪",'¡Todo listo! 💪'],b:['Tap <b>Generate workout</b> to start your first one.','Toca <b>Generar entrenamiento</b> para empezar el primero.'],last:1}];
@@ -8759,7 +9104,7 @@ function tutShow(dir){const o=$('#tut');if(!o||!TUTS)return;dir=dir||1;
     const top=r?Math.max(4,r.top-pad):0,h=r?Math.min(r.height+pad*2,maxH+pad*2,innerHeight-top-4):0;
     const spot=r?`<div class="tspot" style="left:${Math.max(4,r.left-pad)}px;top:${top}px;width:${Math.min(innerWidth-8,r.width+pad*2)}px;height:${h}px"></div>`:'<div class="tdim"></div>';
     const BH=250,spB=innerHeight-tabsH-(top+h),spA=top,pos=!r?'top:50%;transform:translateY(-50%)':spB>=BH&&(spB>=spA||spA<BH)?`top:${top+h+12}px`:spA>=BH?`bottom:${innerHeight-top+12}px`:`bottom:${tabsH+12}px`;
-    const n=TUTS.length-2,ch=st.ch&&TUT_CH[st.ch];
+    const n=TUTS.length-2,ch=st.ch&&TUT_CH[(st.ch==='ranks'||st.ch==='history')&&simple()?'progress':st.ch];   // in Simple mode, Ranks, the Leaderboard and History live in the Progress tab
     const btns=st.first?`<button class="btn primary" style="margin:0" data-a="tutnext">${L('Show me around','Muéstrame')}</button><button class="btn ghost" style="margin:8px 0 0" data-a="tutskip">${L("I don't need a tutorial",'No necesito tutorial')}</button>`
       :st.last?`<button class="btn primary" style="margin:0" data-a="tutskip">${L("Let's go",'¡Vamos!')}</button>`
       :`<div class="row" style="gap:8px;align-items:center"><button class="linkbtn small" style="white-space:nowrap" data-a="tutskip">${L('Skip tour','Saltar')}</button><span class="muted small" style="margin-left:auto">${TUTI}/${n}</span>${TUTI>1?`<button class="btn ghost sm" style="margin:0" data-a="tutback">${L('Back','Atrás')}</button>`:''}<button class="btn primary sm" style="margin:0" data-a="tutnext">${L('Next','Siguiente')}</button></div>`;
